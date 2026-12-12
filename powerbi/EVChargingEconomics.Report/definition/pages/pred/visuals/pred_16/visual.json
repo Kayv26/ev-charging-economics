@@ -1,0 +1,150 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "pred_16",
+  "position": {
+    "x": 216,
+    "y": 520,
+    "z": 16,
+    "height": 192,
+    "width": 640,
+    "tabOrder": 16
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast_scores"
+                    }
+                  },
+                  "Property": "metric"
+                }
+              },
+              "queryRef": "forecast_scores.metric",
+              "nativeQueryRef": "metric"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast_scores"
+                    }
+                  },
+                  "Property": "horizon_days"
+                }
+              },
+              "queryRef": "forecast_scores.horizon_days",
+              "nativeQueryRef": "horizon_days",
+              "displayName": "Horizon (d)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast_scores"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "forecast_scores.model",
+              "nativeQueryRef": "model",
+              "displayName": "Model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast_scores"
+                    }
+                  },
+                  "Property": "MAE"
+                }
+              },
+              "queryRef": "forecast_scores.MAE",
+              "nativeQueryRef": "MAE",
+              "displayName": "MAE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast_scores"
+                    }
+                  },
+                  "Property": "WAPE"
+                }
+              },
+              "queryRef": "forecast_scores.WAPE",
+              "nativeQueryRef": "WAPE",
+              "displayName": "WAPE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast_scores"
+                    }
+                  },
+                  "Property": "bias_pct"
+                }
+              },
+              "queryRef": "forecast_scores.bias_pct",
+              "nativeQueryRef": "bias_pct",
+              "displayName": "Bias"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast_scores"
+                    }
+                  },
+                  "Property": "MAE_vs_naive"
+                }
+              },
+              "queryRef": "forecast_scores.MAE_vs_naive",
+              "nativeQueryRef": "MAE_vs_naive",
+              "displayName": "vs naive"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Backtest accuracy (rolling origin)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,97 @@
+/// Rolling-origin backtest scores: 8 x 28-day folds (operations) and 3 x 91-day folds (planning).
+table forecast_scores
+	lineageTag: 5d1844c2-7811-518f-b885-89cd139c136f
+
+	column model
+		dataType: string
+		lineageTag: 6213bcb2-1e22-5436-afd6-b2a565747749
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column MAE
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 5ef47eac-1912-5666-90e2-d19dde7b4c6e
+		summarizeBy: none
+		sourceColumn: MAE
+
+		annotation SummarizationSetBy = Automatic
+
+	column RMSE
+		dataType: double
+		formatString: #,0.0
+		lineageTag: fa1b48fd-c0df-59a6-b0ac-ce9bd5d45e2c
+		summarizeBy: none
+		sourceColumn: RMSE
+
+		annotation SummarizationSetBy = Automatic
+
+	column WAPE
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c0315abc-116f-5907-943e-c96553f2703c
+		summarizeBy: none
+		sourceColumn: WAPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column bias_pct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 100b6bbb-884c-5b40-8659-a03dd2c88c93
+		summarizeBy: none
+		sourceColumn: bias_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekly_WAPE
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ebbaad46-d87e-5484-9a89-a5fcaf0f69b2
+		summarizeBy: none
+		sourceColumn: weekly_WAPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MAE_vs_naive
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 684ca0a2-6ee9-5d09-9daf-89664ee6f4f2
+		summarizeBy: none
+		sourceColumn: MAE_vs_naive
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric
+		dataType: string
+		lineageTag: d8c951c3-eb79-5361-abda-ca34d0b544c3
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column horizon_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 368f2e70-28aa-5ab1-9b3e-84780136f121
+		summarizeBy: none
+		sourceColumn: horizon_days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition forecast_scores = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model\forecast_scores.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Clean = Table.RenameColumns(Promoted, {{Table.ColumnNames(Promoted){0}, Text.Replace(Table.ColumnNames(Promoted){0}, "\uFEFF", "")}}),
+				    Kept = Table.SelectColumns(Clean, {"model", "MAE", "RMSE", "WAPE", "bias_pct", "weekly_WAPE", "MAE_vs_naive", "metric", "horizon_days"}),
+				    Typed0 = Table.TransformColumnTypes(Kept, {{"model", type text}, {"MAE", type number}, {"RMSE", type number}, {"WAPE", type number}, {"bias_pct", type number}, {"weekly_WAPE", type number}, {"MAE_vs_naive", type number}, {"metric", type text}, {"horizon_days", Int64.Type}}, "en-US"),
+				    Result = Typed0
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

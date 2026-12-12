@@ -1,0 +1,69 @@
+/// Excel Power Query vs the independent Python cleaner (Excel Reconciliation sheet).
+table dq_reconciliation
+	lineageTag: 5fdf3a14-acde-5c40-99b0-68280731654c
+
+	column check
+		dataType: string
+		lineageTag: 6216153f-7f1a-58b3-a9d4-e6322742ec92
+		summarizeBy: none
+		sourceColumn: check
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_code
+		dataType: string
+		lineageTag: dfdfa1a1-acd9-5742-8007-9eabfc60367f
+		summarizeBy: none
+		sourceColumn: city_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column excel_value
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3dc6ce92-6180-5f79-8fcd-8700f95ca6dd
+		summarizeBy: none
+		sourceColumn: excel_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a4b392d1-2d5a-5bd7-b467-c7432db8e3b4
+		summarizeBy: none
+		sourceColumn: expected
+
+		annotation SummarizationSetBy = Automatic
+
+	column difference
+		dataType: double
+		formatString: 0.0000
+		lineageTag: a4514c14-d057-5a0b-b6ef-93378a64e914
+		summarizeBy: none
+		sourceColumn: difference
+
+		annotation SummarizationSetBy = Automatic
+
+	column result
+		dataType: string
+		lineageTag: be0a2986-745d-5c0d-b027-66a947e64f90
+		summarizeBy: none
+		sourceColumn: result
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dq_reconciliation = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model\dq_reconciliation.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Clean = Table.RenameColumns(Promoted, {{Table.ColumnNames(Promoted){0}, Text.Replace(Table.ColumnNames(Promoted){0}, "\uFEFF", "")}}),
+				    Kept = Table.SelectColumns(Clean, {"check", "city_code", "excel_value", "expected", "difference", "result"}),
+				    Typed0 = Table.TransformColumnTypes(Kept, {{"check", type text}, {"city_code", type text}, {"excel_value", type number}, {"expected", type number}, {"difference", type number}, {"result", type text}}, "en-US"),
+				    Result = Typed0
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

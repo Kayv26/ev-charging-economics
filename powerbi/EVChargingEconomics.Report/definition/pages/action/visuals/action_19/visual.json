@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "action_19",
+  "position": {
+    "x": 216,
+    "y": 478,
+    "z": 19,
+    "height": 234,
+    "width": 518,
+    "tabOrder": 19
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "assumptions"
+                    }
+                  },
+                  "Property": "assumption_id"
+                }
+              },
+              "queryRef": "assumptions.assumption_id",
+              "nativeQueryRef": "assumption_id",
+              "displayName": "Assumption"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "assumptions"
+                    }
+                  },
+                  "Property": "value"
+                }
+              },
+              "queryRef": "assumptions.value",
+              "nativeQueryRef": "value",
+              "displayName": "Value"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "assumptions"
+                    }
+                  },
+                  "Property": "low"
+                }
+              },
+              "queryRef": "assumptions.low",
+              "nativeQueryRef": "low",
+              "displayName": "Low"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "assumptions"
+                    }
+                  },
+                  "Property": "high"
+                }
+              },
+              "queryRef": "assumptions.high",
+              "nativeQueryRef": "high",
+              "displayName": "High"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "assumptions"
+                    }
+                  },
+                  "Property": "kind"
+                }
+              },
+              "queryRef": "assumptions.kind",
+              "nativeQueryRef": "kind",
+              "displayName": "Kind"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Assumptions behind the numbers'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

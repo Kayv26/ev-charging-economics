@@ -1,0 +1,106 @@
+/// Silent outages: runs of zero-use days with P(no sessions) < 1% under the station's usual demand.
+table fact_outage
+	lineageTag: c13f0a3b-c6c4-5678-b44e-7d904faed9a4
+
+	column outage_id
+		dataType: string
+		lineageTag: 182a85eb-feee-5f96-896e-d0ad129927a1
+		summarizeBy: none
+		sourceColumn: outage_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column station_key
+		dataType: string
+		lineageTag: b3f1ad6f-e4fb-5fee-8ed5-7da82d23d4dd
+		summarizeBy: none
+		sourceColumn: station_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_code
+		dataType: string
+		lineageTag: f6f72eaf-c4ad-5fca-b77d-f81c2b8c1553
+		summarizeBy: none
+		sourceColumn: city_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f60f617d-2368-5c32-998b-350a6fed9dae
+		summarizeBy: none
+		sourceColumn: start
+
+		annotation SummarizationSetBy = Automatic
+
+	column end
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d97800b0-132d-58e6-8ac0-88b07c6efdd2
+		summarizeBy: none
+		sourceColumn: end
+
+		annotation SummarizationSetBy = Automatic
+
+	column days
+		dataType: int64
+		formatString: #,0
+		lineageTag: c4cd052e-092d-553d-9ee6-4c09bf7f0860
+		summarizeBy: sum
+		sourceColumn: days
+
+		annotation SummarizationSetBy = Automatic
+
+	column baseline
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9128661e-2876-5db8-826c-ab0fd5bdc8e1
+		summarizeBy: none
+		sourceColumn: baseline
+
+		annotation SummarizationSetBy = Automatic
+
+	column lost_sessions
+		dataType: double
+		formatString: #,0
+		lineageTag: 80d44ffc-f20a-5970-bea5-ad5b6b9d7cf6
+		summarizeBy: sum
+		sourceColumn: lost_sessions
+
+		annotation SummarizationSetBy = Automatic
+
+	column lost_kwh
+		dataType: double
+		formatString: #,0
+		lineageTag: a1b21a08-8504-5040-be77-76223eeb4c6e
+		summarizeBy: sum
+		sourceColumn: lost_kwh
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d072197d-9b41-5e53-8ed4-45cbbbef9ea0
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_outage = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model\outage.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Clean = Table.RenameColumns(Promoted, {{Table.ColumnNames(Promoted){0}, Text.Replace(Table.ColumnNames(Promoted){0}, "\uFEFF", "")}}),
+				    Kept = Table.SelectColumns(Clean, {"outage_id", "station_key", "city_code", "start", "end", "days", "baseline", "lost_sessions", "lost_kwh"}),
+				    Typed0 = Table.TransformColumnTypes(Kept, {{"outage_id", type text}, {"station_key", type text}, {"city_code", type text}, {"start", type datetime}, {"end", type datetime}, {"days", Int64.Type}, {"baseline", type number}, {"lost_sessions", type number}, {"lost_kwh", type number}}, "en-US"),
+				    Add_start_date = Table.AddColumn(Typed0, "start_date", each DateTime.From(DateTime.Date([start])), type datetime),
+				    Result = Add_start_date
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

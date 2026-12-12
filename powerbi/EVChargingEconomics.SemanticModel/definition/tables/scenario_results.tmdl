@@ -1,0 +1,69 @@
+/// Monte Carlo scenario results (10,000 draws over the assumption ranges).
+table scenario_results
+	lineageTag: b7a24988-39b7-51d1-8671-0fa7717f7b2a
+
+	column scenario_id
+		dataType: string
+		lineageTag: 0da3d9f1-7a8b-5d97-9aa1-395634dd1258
+		summarizeBy: none
+		sourceColumn: scenario_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column scenario
+		dataType: string
+		lineageTag: e27017ac-94ba-5a6f-bd52-8890bbcf9ba6
+		summarizeBy: none
+		sourceColumn: scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_code
+		dataType: string
+		lineageTag: 98c45285-202c-5491-9b12-c34f4540d8fc
+		summarizeBy: none
+		sourceColumn: city_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column p10
+		dataType: double
+		formatString: $#,0
+		lineageTag: 0c4e8c07-b4a7-54df-a92a-90e12cc46a90
+		summarizeBy: sum
+		sourceColumn: p10
+
+		annotation SummarizationSetBy = Automatic
+
+	column p50
+		dataType: double
+		formatString: $#,0
+		lineageTag: f63778eb-511d-5aa8-8b38-5a65c0af3e9c
+		summarizeBy: sum
+		sourceColumn: p50
+
+		annotation SummarizationSetBy = Automatic
+
+	column p90
+		dataType: double
+		formatString: $#,0
+		lineageTag: f4bb5cb6-7bb9-52b1-8ef0-bcf154d4c4ce
+		summarizeBy: sum
+		sourceColumn: p90
+
+		annotation SummarizationSetBy = Automatic
+
+	partition scenario_results = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model\scenario_results.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Clean = Table.RenameColumns(Promoted, {{Table.ColumnNames(Promoted){0}, Text.Replace(Table.ColumnNames(Promoted){0}, "\uFEFF", "")}}),
+				    Kept = Table.SelectColumns(Clean, {"scenario_id", "scenario", "city_code", "p10", "p50", "p90"}),
+				    Typed0 = Table.TransformColumnTypes(Kept, {{"scenario_id", type text}, {"scenario", type text}, {"city_code", type text}, {"p10", type number}, {"p50", type number}, {"p90", type number}}, "en-US"),
+				    Result = Typed0
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

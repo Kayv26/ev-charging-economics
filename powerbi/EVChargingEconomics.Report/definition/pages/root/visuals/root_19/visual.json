@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "root_19",
+  "position": {
+    "x": 216,
+    "y": 480,
+    "z": 19,
+    "height": 232,
+    "width": 518,
+    "tabOrder": 19
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "experiment"
+                    }
+                  },
+                  "Property": "test_label"
+                }
+              },
+              "queryRef": "experiment.test_label",
+              "nativeQueryRef": "test_label",
+              "displayName": "Test"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "experiment"
+                    }
+                  },
+                  "Property": "metric_label"
+                }
+              },
+              "queryRef": "experiment.metric_label",
+              "nativeQueryRef": "metric_label",
+              "displayName": "Metric"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "experiment"
+                    }
+                  },
+                  "Property": "effect_pct"
+                }
+              },
+              "queryRef": "experiment.effect_pct",
+              "nativeQueryRef": "effect_pct",
+              "displayName": "Effect"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "experiment"
+                    }
+                  },
+                  "Property": "ci_pct_low"
+                }
+              },
+              "queryRef": "experiment.ci_pct_low",
+              "nativeQueryRef": "ci_pct_low",
+              "displayName": "CI low"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "experiment"
+                    }
+                  },
+                  "Property": "ci_pct_high"
+                }
+              },
+              "queryRef": "experiment.ci_pct_high",
+              "nativeQueryRef": "ci_pct_high",
+              "displayName": "CI high"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "experiment"
+                    }
+                  },
+                  "Property": "p_value"
+                }
+              },
+              "queryRef": "experiment.p_value",
+              "nativeQueryRef": "p_value",
+              "displayName": "p-value"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Interrupted time series vs placebo (fixed 17-station panel)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

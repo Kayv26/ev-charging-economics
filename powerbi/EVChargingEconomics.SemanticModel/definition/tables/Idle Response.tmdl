@@ -1,0 +1,19 @@
+/// What-if parameter (default -0.33)
+table 'Idle Response'
+	lineageTag: a22ad5a0-71cc-5aab-86bb-c0d923bc5df6
+
+	column 'Idle Time Change'
+		dataType: double
+		formatString: 0%
+		lineageTag: daedc6d7-0c9f-5158-8be3-a2cdfbc63c49
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Idle Response' = calculated
+		mode: import
+		source =
+				GENERATESERIES(-0.6, 0, 0.05)
+
+	annotation PBI_Id = caa72c7ac857557e84de38332810bd2a

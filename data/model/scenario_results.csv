@@ -1,0 +1,10 @@
+scenario_id,scenario,city_code,metric,p10,p50,p90,detail
+S1,Boulder adds a $2/h overstay fee,BO,annual net USD,9870.1179653841,12835.987942535095,15935.562327952239,"{""idle_change_pct"": -0.327, ""full_hours_avoided"": 792.751, ""blocked_hours_before"": 1994.087, ""blocked_hours_after"": 1196.812, ""port_hours_freed"": 4583.494, ""extra_sessions_served"": 372.185, ""overstay_hours_billable"": 7499.229}"
+S2,Fix silent outages within 48 h,PA,annual net USD,7.9261701759584255,117.4181162826002,225.90521690480693,"{""outages"": 47.0, ""outage_days"": 382.0, ""recovered_sessions"": 468.1, ""recovered_kwh"": 3899.4}"
+S2,Fix silent outages within 48 h,BO,annual net USD,1648.0040095341733,1754.6552735453354,1843.3495677391188,"{""outages"": 69.0, ""outage_days"": 666.0, ""recovered_sessions"": 696.6, ""recovered_kwh"": 6970.5}"
+S3,add 2 ports at PA-S09,PA,annual net USD,-3768.1648418227323,-3063.9530040342097,-2517.596217869332,"{""full_hours"": 448.1, ""turned_away_est"": 660.0, ""prob_positive"": 0.0}"
+S3,add 2 ports at PA-S04,PA,annual net USD,-3871.532078474156,-3165.023187247866,-2654.6460217594486,"{""full_hours"": 99.3, ""turned_away_est"": 157.0, ""prob_positive"": 0.0}"
+S3,add 2 ports at PA-S08,PA,annual net USD,-3873.727446092464,-3189.8061964457484,-2662.0940190443184,"{""full_hours"": 42.5, ""turned_away_est"": 44.9, ""prob_positive"": 0.0}"
+S3,remove 1 port at BO-S07,BO,annual net USD,606.2900936799762,678.6966527363479,759.0359147288956,"{""full_hours"": 8.8, ""turned_away_est"": 0.0, ""prob_positive"": 1.0}"
+S3,remove 1 port at BO-S11,BO,annual net USD,608.2140746196097,680.3778946844607,760.869036722215,"{""full_hours"": 5.4, ""turned_away_est"": 0.0, ""prob_positive"": 1.0}"
+S3,remove 1 port at BO-S20,BO,annual net USD,606.6117277079832,677.7454508529551,759.2492577840113,"{""full_hours"": 1.8, ""turned_away_est"": 0.0, ""prob_positive"": 1.0}"

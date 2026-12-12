@@ -1,0 +1,77 @@
+/// Every input that is not measured in the data, with its range and source.
+table assumptions
+	lineageTag: 2fc35d40-50a8-5bc3-8cbb-d9051c4943ed
+
+	column assumption_id
+		dataType: string
+		lineageTag: 7266a160-3f8f-5014-8688-3b0e0d5c98d7
+		summarizeBy: none
+		sourceColumn: assumption_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		formatString: #,0.000
+		lineageTag: 37880490-05d1-58b1-b1af-81b47ee9d0a1
+		summarizeBy: none
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	column low
+		dataType: double
+		formatString: #,0.000
+		lineageTag: 9a8ada3b-d5b9-542c-bec1-26b3249fa39e
+		summarizeBy: none
+		sourceColumn: low
+
+		annotation SummarizationSetBy = Automatic
+
+	column high
+		dataType: double
+		formatString: #,0.000
+		lineageTag: ea88ccd1-e7fb-5a1a-9491-7c9781d979f8
+		summarizeBy: none
+		sourceColumn: high
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit
+		dataType: string
+		lineageTag: 2e9f38da-b26c-514c-9598-3dff395946a4
+		summarizeBy: none
+		sourceColumn: unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column kind
+		dataType: string
+		lineageTag: a528d5c3-a1de-525f-a418-1e23d556ed4b
+		summarizeBy: none
+		sourceColumn: kind
+
+		annotation SummarizationSetBy = Automatic
+
+	column source
+		dataType: string
+		lineageTag: d25e83a9-3fd4-5d5a-a4d8-56d544d1ab8e
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	partition assumptions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model\assumptions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Clean = Table.RenameColumns(Promoted, {{Table.ColumnNames(Promoted){0}, Text.Replace(Table.ColumnNames(Promoted){0}, "\uFEFF", "")}}),
+				    Kept = Table.SelectColumns(Clean, {"assumption_id", "value", "low", "high", "unit", "kind", "source"}),
+				    Typed0 = Table.TransformColumnTypes(Kept, {{"assumption_id", type text}, {"value", type number}, {"low", type number}, {"high", type number}, {"unit", type text}, {"kind", type text}, {"source", type text}}, "en-US"),
+				    Result = Typed0
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

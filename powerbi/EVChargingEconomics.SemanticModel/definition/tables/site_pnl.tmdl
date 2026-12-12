@@ -1,0 +1,142 @@
+/// Reference-year site P&L (PA 2019; BO Dec 2022 - Nov 2023 at the published hourly tariff).
+table site_pnl
+	lineageTag: aae52042-6931-5ea5-b7c0-66a1aaa1a1ef
+
+	column site_key
+		dataType: string
+		lineageTag: a9227348-1e26-5d44-9eda-f2025ce1f530
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_code
+		dataType: string
+		lineageTag: 7cca3b32-3896-5bf8-9d16-4ecf66715539
+		summarizeBy: none
+		sourceColumn: city_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column sessions
+		dataType: int64
+		formatString: #,0
+		lineageTag: 20007945-31e9-57f4-b046-20a8a13fcc66
+		summarizeBy: sum
+		sourceColumn: sessions
+
+		annotation SummarizationSetBy = Automatic
+
+	column kwh
+		dataType: double
+		formatString: #,0
+		lineageTag: 8ff945f2-3c9b-5967-81e3-8959d87d1ea5
+		summarizeBy: sum
+		sourceColumn: kwh
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue
+		dataType: double
+		formatString: $#,0
+		lineageTag: 8f871e42-19c8-5c9b-9797-88968c9c6638
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column ports
+		dataType: int64
+		formatString: 0
+		lineageTag: 39093c79-f461-54af-b2e7-219ab55eb2b6
+		summarizeBy: sum
+		sourceColumn: ports
+
+		annotation SummarizationSetBy = Automatic
+
+	column energy_cost
+		dataType: double
+		formatString: $#,0
+		lineageTag: 32a8b0ec-b048-5010-a9f9-7ec3a5f25584
+		summarizeBy: sum
+		sourceColumn: energy_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column network_fees
+		dataType: double
+		formatString: $#,0
+		lineageTag: 100092e8-8cad-5878-8b5b-504487fb5093
+		summarizeBy: sum
+		sourceColumn: network_fees
+
+		annotation SummarizationSetBy = Automatic
+
+	column maintenance
+		dataType: double
+		formatString: $#,0
+		lineageTag: 74f31c22-81e7-5ac5-b8b2-192091c4b06e
+		summarizeBy: sum
+		sourceColumn: maintenance
+
+		annotation SummarizationSetBy = Automatic
+
+	column operating_margin
+		dataType: double
+		formatString: $#,0
+		lineageTag: d3e5eb65-6b9b-5ddf-9784-98f69ca229da
+		summarizeBy: sum
+		sourceColumn: operating_margin
+
+		annotation SummarizationSetBy = Automatic
+
+	column occupancy
+		dataType: double
+		formatString: 0.0%
+		lineageTag: aff795bc-8879-5580-ac46-98a003f5abf5
+		summarizeBy: none
+		sourceColumn: occupancy
+
+		annotation SummarizationSetBy = Automatic
+
+	column breakeven_occupancy
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 43730964-53aa-5379-9537-7f0ef1db8445
+		summarizeBy: none
+		sourceColumn: breakeven_occupancy
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_h
+		dataType: double
+		formatString: #,0
+		lineageTag: e237639c-76f3-572a-819e-f2cdb0e7fc81
+		summarizeBy: sum
+		sourceColumn: full_h
+
+		annotation SummarizationSetBy = Automatic
+
+	column blocked_h
+		dataType: double
+		formatString: #,0
+		lineageTag: b512f043-b008-52d4-851d-361235fb2aec
+		summarizeBy: sum
+		sourceColumn: blocked_h
+
+		annotation SummarizationSetBy = Automatic
+
+	partition site_pnl = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model\site_pnl.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Clean = Table.RenameColumns(Promoted, {{Table.ColumnNames(Promoted){0}, Text.Replace(Table.ColumnNames(Promoted){0}, "\uFEFF", "")}}),
+				    Kept = Table.SelectColumns(Clean, {"site_key", "city_code", "sessions", "kwh", "revenue", "ports", "energy_cost", "network_fees", "maintenance", "operating_margin", "occupancy", "breakeven_occupancy", "full_h", "blocked_h"}),
+				    Typed0 = Table.TransformColumnTypes(Kept, {{"site_key", type text}, {"city_code", type text}, {"sessions", Int64.Type}, {"kwh", type number}, {"revenue", type number}, {"ports", Int64.Type}, {"energy_cost", type number}, {"network_fees", type number}, {"maintenance", type number}, {"operating_margin", type number}, {"occupancy", type number}, {"breakeven_occupancy", type number}, {"full_h", type number}, {"blocked_h", type number}}, "en-US"),
+				    Result = Typed0
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

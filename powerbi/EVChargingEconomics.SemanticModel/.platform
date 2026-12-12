@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "EVChargingEconomics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cc5a6ad2-538c-5b9d-82d6-2969704e2ba9"
+  }
+}

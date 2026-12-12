@@ -1,0 +1,19 @@
+/// What-if parameter (default 0.2)
+table 'Energy Cost'
+	lineageTag: e6210856-f7eb-5f34-95af-aa536ab1406f
+
+	column 'Energy Cost USD per kWh'
+		dataType: double
+		formatString: $0.00
+		lineageTag: 9daf2247-69a2-5a36-9f4a-f54ff19fda8c
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Energy Cost' = calculated
+		mode: import
+		source =
+				GENERATESERIES(0.10, 0.30, 0.01)
+
+	annotation PBI_Id = 231efca295d75afb9a4a235c21c7c5f9

@@ -1,0 +1,20 @@
+rule,city_code,check,rows_affected,action,why,outcome,rule_label,rule_order
+R1,PA,R1 duplicate row,4,dropped (kept first),Identical export rows; counting them twice inflates demand and revenue.,removed,Duplicate rows (PA),10
+R1,BO,R1 duplicate row,56046,dropped (kept first),Every Boulder session before June 2023 is published twice with different record ids.,removed,Duplicate rows (BO),10
+R2,PA,excel_serial,40,converted,End dates stored as Excel serial numbers (e.g. 42845.81) -> real timestamps.,fixed,Non-standard date format (PA),20
+R2,BO,iso,7816,converted,Boulder switched from 'm/d/yyyy h:mm' to ISO 'yyyy-mm-dd hh:mm:ss' in June 2023.,fixed,Non-standard date format (BO),20
+R2b,BO,missing_end,3,imputed,End timestamp blank in 4 rows; recovered exactly as start + plug-in duration.,fixed,Missing end time (BO),21
+R3,PA,R3 station not in register,0,dropped,Referential integrity: every session must map to a known station.,removed,Unknown station (PA),30
+R3,BO,R3 station not in register,0,dropped,Referential integrity: every session must map to a known station.,removed,Unknown station (BO),30
+R4,PA,R4 duplicate under second station name,1,dropped (kept first),BRYANT # 1' and 'BRYANT #1' are one charger (same MAC address).,removed,"Same session, two station names (PA)",40
+R4,BO,R4 duplicate under second station name,6448,dropped (kept first),COMM VITALITY / X' and 'MUNICIPAL SC / X' are one charger under two owner labels.,removed,"Same session, two station names (BO)",40
+R5,BO,R5 republished with ISO dates,7799,dropped ISO copy,"Jun-Aug 2023 every session was published twice (text dates and ISO dates, seconds apart).",removed,Republished with ISO dates (BO),50
+R6,PA,R6 charging > plug-in time,40,dropped,A car cannot charge longer than it is plugged in: corrupt record.,removed,Charging > plug-in time (PA),60
+R6,BO,R6 charging > plug-in time,0,dropped,A car cannot charge longer than it is plugged in: corrupt record.,removed,Charging > plug-in time (BO),60
+R7,PA,R7 plug-in > 24 h,22,dropped,Sessions never closed by the network; they would distort dwell-time averages.,removed,Plug-in > 24 h (PA),70
+R7,BO,R7 plug-in > 24 h,897,dropped,Sessions never closed by the network; they would distort dwell-time averages.,removed,Plug-in > 24 h (BO),70
+R8,PA,R8 invalid duration or energy,0,dropped,Zero plug-in time or negative energy is physically impossible.,removed,Invalid duration or energy (PA),80
+R8,BO,R8 invalid duration or energy,5,dropped,Zero plug-in time or negative energy is physically impossible.,removed,Invalid duration or energy (BO),80
+R8b,BO,no_charge,8661,"kept, flagged","Car plugged in but drew 0 kWh: the port was still blocked, so it counts for occupancy.","kept, flagged",Zero-energy session (BO),81
+R9,PA,missing user_id,7674,"kept, blank",Real usage without an account id (guest/app sessions); excluded from cohort analysis only.,"kept, flagged",Missing driver id (PA),90
+R10,PA,fee_flag,1512,"kept, flagged",Fee above $1/kWh vs the $0.23/kWh tariff: overstay penalties or billing errors.,"kept, flagged",Fee above $1/kWh (PA),100

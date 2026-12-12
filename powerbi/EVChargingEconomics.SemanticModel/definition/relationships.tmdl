@@ -1,0 +1,60 @@
+relationship 6b44b8ca-fd51-5a14-92fe-d5622270f05d
+	fromColumn: fact_session.start_date
+	toColumn: dim_date.Date
+
+relationship cbad52b7-6f13-577c-85e4-0f28d4781c44
+	fromColumn: fact_session.station_key
+	toColumn: dim_station.station_key
+
+relationship f5c679a3-a946-52db-8f02-23040f23b541
+	fromColumn: fact_session.user_id
+	toColumn: dim_driver.user_id
+
+relationship c16ef9b6-9d5e-5728-9bcf-515565ee46a1
+	fromColumn: dim_station.site_key
+	toColumn: dim_site.site_key
+
+relationship b94b8a8e-c479-5c27-b3f7-7a14b1e6da78
+	fromColumn: dim_site.city_code
+	toColumn: dim_city.city_code
+
+relationship f42304de-9c81-5d8a-840e-c6200b635c11
+	fromColumn: fact_site_hour.site_key
+	toColumn: dim_site.site_key
+
+relationship 29b8a72c-f73d-5056-a1b7-7088200cfdaa
+	fromColumn: fact_site_hour.date
+	toColumn: dim_date.Date
+
+relationship aa7f2274-2fb2-57df-9d7e-2088eebd49ef
+	fromColumn: fact_outage.station_key
+	toColumn: dim_station.station_key
+
+relationship 3ccf8bbd-f424-514d-a74f-1f621d817b6b
+	fromColumn: fact_outage.start_date
+	toColumn: dim_date.Date
+
+relationship 63777322-84d0-5902-a29a-b21ef6b5f5cd
+	fromColumn: site_pnl.site_key
+	toColumn: dim_site.site_key
+
+relationship 3c8b91ab-2444-5a95-9b43-aaf99556af24
+	fromColumn: fact_forecast.forecast_date
+	toColumn: dim_date.Date
+
+relationship 19c8a51a-adaf-5c89-ab1f-75d674db8387
+	fromColumn: overstay_billing.site_key
+	toColumn: dim_site.site_key
+
+relationship 5933cc39-3a58-5c54-9e2d-9ac108a3b9a5
+	fromColumn: dq_rules.city_code
+	toColumn: dim_city.city_code
+
+relationship 9ce5a33a-98ad-590a-9e03-a6e117725c8e
+	fromColumn: dq_scorecard.city_code
+	toColumn: dim_city.city_code
+
+relationship c18bf4bb-c475-50b5-b31f-f10ff1b1332d
+	fromColumn: dq_reconciliation.city_code
+	toColumn: dim_city.city_code
+

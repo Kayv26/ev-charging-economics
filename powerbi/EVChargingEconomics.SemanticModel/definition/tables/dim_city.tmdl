@@ -1,0 +1,48 @@
+/// Cities in the study.
+table dim_city
+	lineageTag: 7d56e0d7-b0e3-5209-b56b-a52afb1e3ed0
+
+	column city_code
+		dataType: string
+		lineageTag: da86a5f1-b3f9-500e-a59a-fe74438cf5b0
+		summarizeBy: none
+		sourceColumn: city_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_name
+		dataType: string
+		sortByColumn: city_order
+		lineageTag: ad62c38f-4ae3-59a6-82d5-b4a8ef573c58
+		summarizeBy: none
+		sourceColumn: city_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 69bfa823-2328-5294-99ef-ce3cc840a748
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f297c42-c4a9-59b1-9935-919e1209f141
+		summarizeBy: none
+		sourceColumn: city_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_city = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [city_code = text, city_name = text, state = text, city_order = Int64.Type],
+				        {{"PA", "Palo Alto", "CA", 1}, {"BO", "Boulder", "CO", 2}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

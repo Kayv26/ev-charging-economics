@@ -1,0 +1,34 @@
+site_key,city_code,site_name,address,lat,lon
+PA-S01,PA,Bryant (445 Bryant St),445 Bryant St,37.446613,-122.16217
+PA-S02,PA,Cambridge (475 Cambridge Ave),475 Cambridge Ave,37.426182,-122.146065
+PA-S03,PA,Hamilton (250 Hamilton Ave),250 Hamilton Ave,37.444489,-122.160324
+PA-S04,PA,High (528 High St),528 High St,37.443443,-122.163033
+PA-S05,PA,Mitchell Park Library (3700 Middlefield Rd),3700 Middlefield Rd,37.422123,-122.113487
+PA-S06,PA,Rinconada Library (1213 Newell Rd),1213 Newell Rd,37.445496,-122.138893
+PA-S07,PA,Sherman (350 Sherman Ave),350 Sherman Ave,37.426617,-122.143341
+PA-S08,PA,Ted Thompson Garage (275 Cambridge Ave),275 Cambridge Ave,37.428318,-122.144188
+PA-S09,PA,Webster (520 Webster St),520 Webster St,37.448284,-122.158234
+BO-S01,BO,1100 Spruce St,1100 Spruce St,,
+BO-S02,BO,1100 Walnut,1100 Walnut,,
+BO-S03,BO,1360 Gillaspie Dr,1360 Gillaspie Dr,,
+BO-S04,BO,1400 Walnut St,1400 Walnut St,,
+BO-S05,BO,1500 Pearl St,1500 Pearl St,,
+BO-S06,BO,1505 30th St,1505 30th St,,
+BO-S07,BO,1739 Broadway,1739 Broadway,,
+BO-S08,BO,1745 14th Street,1745 14th Street,,
+BO-S09,BO,1770 13th St,1770 13th St,,
+BO-S10,BO,2052 Junction Pl,2052 Junction Pl,,
+BO-S11,BO,2240 Broadway,2240 Broadway,,
+BO-S12,BO,2280 Junction Pl,2280 Junction Pl,,
+BO-S13,BO,2520 55th St,2520 55th St,,
+BO-S14,BO,2667 Broadway,2667 Broadway,,
+BO-S15,BO,3172 Broadway,3172 Broadway,,
+BO-S16,BO,3335 Airport Rd,3335 Airport Rd,,
+BO-S17,BO,5050 Pearl St,5050 Pearl St,,
+BO-S18,BO,5064 Pearl St,5064 Pearl St,,
+BO-S19,BO,5333 Valmont Rd,5333 Valmont Rd,,
+BO-S20,BO,5565 51st St,5565 51st St,,
+BO-S21,BO,5660 Sioux Dr,5660 Sioux Dr,,
+BO-S22,BO,600 Baseline Rd,600 Baseline Rd,,
+BO-S23,BO,7315 Red Deer Dr,7315 Red Deer Dr,,
+BO-S24,BO,900 Walnut St,900 Walnut St,,

@@ -1,0 +1,168 @@
+/// One row per clean session at a public station (Power Query dq_status = OK; 233 Boulder fleet-depot sessions excluded, as in the analysis). Grain: one car plugged into one port.
+table fact_session
+	lineageTag: 83b5a20a-8d2d-573f-a390-efb494edb036
+
+	column session_id
+		dataType: string
+		lineageTag: 6abcadc3-9242-5913-a143-da424e9c5c85
+		summarizeBy: none
+		sourceColumn: session_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_code
+		dataType: string
+		lineageTag: dcff3545-84ab-5fe3-8907-4885a0fad7b5
+		summarizeBy: none
+		sourceColumn: city_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column station_key
+		dataType: string
+		lineageTag: dc2fceb7-91a0-56ba-bf3e-567be09b836e
+		summarizeBy: none
+		sourceColumn: station_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_key
+		dataType: string
+		lineageTag: d9310e00-f5d7-5a80-a077-16e005c557c2
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_public
+		dataType: int64
+		formatString: 0
+		lineageTag: aade17af-3884-5572-ae0f-10873aadd94f
+		summarizeBy: none
+		sourceColumn: is_public
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_id
+		dataType: string
+		lineageTag: be2c8983-8452-51cd-b565-077c2bb86ef9
+		summarizeBy: none
+		sourceColumn: user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 87b12ce0-2352-5e80-90f3-cbd3b061b100
+		summarizeBy: none
+		sourceColumn: start_ts
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 088b3b70-660f-503a-85ad-07d28294e4a2
+		summarizeBy: none
+		sourceColumn: end_ts
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_hours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f86de95f-2ae5-5a9a-98b3-debb09ec0e18
+		summarizeBy: sum
+		sourceColumn: total_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column charging_hours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 75ce681d-6038-59f1-a78c-74a1285f4029
+		summarizeBy: sum
+		sourceColumn: charging_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column idle_hours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: caa16440-9410-582a-96ed-14fa2c67acff
+		summarizeBy: sum
+		sourceColumn: idle_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column energy_kwh
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 8d33df71-ff3d-5c08-a387-67706e2647e2
+		summarizeBy: sum
+		sourceColumn: energy_kwh
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_charge
+		dataType: int64
+		formatString: 0
+		lineageTag: e87d272b-ba1f-52a9-94ec-90f2a07d4298
+		summarizeBy: sum
+		sourceColumn: no_charge
+
+		annotation SummarizationSetBy = Automatic
+
+	column fee_usd
+		dataType: double
+		formatString: $#,0.00
+		lineageTag: 583111d4-5999-57d4-9130-0b3368dcf69d
+		summarizeBy: sum
+		sourceColumn: fee_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column fee_flag
+		dataType: string
+		lineageTag: f51836dc-8491-5c48-a3b8-a22c5f361487
+		summarizeBy: none
+		sourceColumn: fee_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d48ed02b-5ded-5104-9d31-1a668e0cafe2
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d398c33-76ec-538f-a939-576140177bc2
+		summarizeBy: none
+		sourceColumn: start_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_session = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\clean\sessions_audit_excel.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Clean = Table.RenameColumns(Promoted, {{Table.ColumnNames(Promoted){0}, Text.Replace(Table.ColumnNames(Promoted){0}, "\uFEFF", "")}}),
+				    Ok = Table.SelectRows(Clean, each [dq_status] = "OK" and [is_public] = "1"),
+				    Kept = Table.SelectColumns(Ok, {"session_id", "city_code", "station_key", "site_key", "is_public", "user_id", "start_ts", "end_ts", "total_hours", "charging_hours", "idle_hours", "energy_kwh", "no_charge", "fee_usd", "fee_flag"}),
+				    Typed0 = Table.TransformColumnTypes(Kept, {{"session_id", type text}, {"city_code", type text}, {"station_key", type text}, {"site_key", type text}, {"is_public", Int64.Type}, {"user_id", type text}, {"start_ts", type datetime}, {"end_ts", type datetime}, {"total_hours", type number}, {"charging_hours", type number}, {"idle_hours", type number}, {"energy_kwh", type number}, {"no_charge", Int64.Type}, {"fee_usd", type number}, {"fee_flag", type text}}, "en-US"),
+				    Add_start_date = Table.AddColumn(Typed0, "start_date", each DateTime.From(DateTime.Date([start_ts])), type datetime),
+				    Add_start_hour = Table.AddColumn(Add_start_date, "start_hour", each Time.Hour([start_ts]), Int64.Type),
+				    Result = Add_start_hour
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

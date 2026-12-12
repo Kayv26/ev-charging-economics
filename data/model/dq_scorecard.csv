@@ -1,0 +1,12 @@
+dimension,checked,city_code,score_before,score_after,dim_order
+Uniqueness,"R1, R4, R5 duplicate rows",PA,0.9999807258639631,1.0,0
+Uniqueness,"R1, R4, R5 duplicate rows",BO,0.52548333963385,1.0,0
+Validity,R6-R8 impossible durations / energy,PA,0.999761000713143,1.0,1
+Validity,R6-R8 impossible durations / energy,BO,0.9939110007020576,1.0,1
+Consistency,timestamps not in the standard text format,PA,0.9998458069117052,1.0,2
+Consistency,timestamps not in the standard text format,BO,0.9472106712750445,1.0,2
+Integrity,sessions whose station is not in the register,PA,1.0,1.0,3
+Integrity,sessions whose station is not in the register,BO,1.0,1.0,3
+Completeness,PA: user_id present (BO does not collect it: n/a),PA,0.9704064915290173,0.9704104138069313,4
+Overall DQ score,average of the dimensions above,PA,0.9939988050035657,0.9940820827613862,5
+Overall DQ score,average of the dimensions above,BO,0.866651252902738,1.0,5

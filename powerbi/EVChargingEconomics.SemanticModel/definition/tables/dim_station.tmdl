@@ -1,0 +1,60 @@
+/// Conformed stations (the register maps every raw spelling to one station).
+table dim_station
+	lineageTag: c5f2b9dd-c31e-53c6-ac81-f77b231ded77
+
+	column station_key
+		dataType: string
+		lineageTag: b8a3af91-fc97-5962-848a-ca676154bc4e
+		summarizeBy: none
+		sourceColumn: station_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_key
+		dataType: string
+		lineageTag: f6b86c4d-8b0c-5ae5-bd2b-2a56eb3e6ba1
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column station_name
+		dataType: string
+		lineageTag: 0434c6f8-30b7-5589-909a-2d297e419b38
+		summarizeBy: none
+		sourceColumn: station_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column ports
+		dataType: int64
+		formatString: 0
+		lineageTag: 153a2ab3-ec35-5212-b99d-3a88285aaa9d
+		summarizeBy: sum
+		sourceColumn: ports
+
+		annotation SummarizationSetBy = Automatic
+
+	column level
+		dataType: string
+		lineageTag: 91291b81-514c-5c51-9f25-5868df049e6d
+		summarizeBy: none
+		sourceColumn: level
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_station = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\reference\station_register.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Clean = Table.RenameColumns(Promoted, {{Table.ColumnNames(Promoted){0}, Text.Replace(Table.ColumnNames(Promoted){0}, "\uFEFF", "")}}),
+				    Kept = Table.SelectColumns(Clean, {"station_key", "site_key", "station_name", "ports", "level"}),
+				    Typed0 = Table.TransformColumnTypes(Kept, {{"station_key", type text}, {"site_key", type text}, {"station_name", type text}, {"ports", Int64.Type}, {"level", type text}}, "en-US"),
+				    Dedup = Table.Distinct(Typed0, {"station_key"}),
+				    Result = Dedup
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

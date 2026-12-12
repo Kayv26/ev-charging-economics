@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "action_20",
+  "position": {
+    "x": 740,
+    "y": 216,
+    "z": 20,
+    "height": 496,
+    "width": 518,
+    "tabOrder": 20
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_site"
+                    }
+                  },
+                  "Property": "site_label"
+                }
+              },
+              "queryRef": "dim_site.site_label",
+              "nativeQueryRef": "site_label",
+              "displayName": "Site"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "site_pnl"
+                    }
+                  },
+                  "Property": "revenue"
+                }
+              },
+              "queryRef": "site_pnl.revenue",
+              "nativeQueryRef": "revenue",
+              "displayName": "Revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Site Margin at Energy Cost"
+                }
+              },
+              "queryRef": "_Measures.Site Margin at Energy Cost",
+              "nativeQueryRef": "Site Margin at Energy Cost",
+              "displayName": "Margin"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "site_pnl"
+                    }
+                  },
+                  "Property": "occupancy"
+                }
+              },
+              "queryRef": "site_pnl.occupancy",
+              "nativeQueryRef": "occupancy",
+              "displayName": "Occupancy"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "site_pnl"
+                    }
+                  },
+                  "Property": "breakeven_occupancy"
+                }
+              },
+              "queryRef": "site_pnl.breakeven_occupancy",
+              "nativeQueryRef": "breakeven_occupancy",
+              "displayName": "Break-even"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Site Margin at Energy Cost"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Site P&L in the reference year (margin at your electricity cost)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "action_18",
+  "position": {
+    "x": 216,
+    "y": 216,
+    "z": 18,
+    "height": 250,
+    "width": 518,
+    "tabOrder": 18
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scenario_results"
+                    }
+                  },
+                  "Property": "scenario_id"
+                }
+              },
+              "queryRef": "scenario_results.scenario_id",
+              "nativeQueryRef": "scenario_id",
+              "displayName": "ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scenario_results"
+                    }
+                  },
+                  "Property": "scenario"
+                }
+              },
+              "queryRef": "scenario_results.scenario",
+              "nativeQueryRef": "scenario",
+              "displayName": "Scenario"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scenario_results"
+                    }
+                  },
+                  "Property": "city_code"
+                }
+              },
+              "queryRef": "scenario_results.city_code",
+              "nativeQueryRef": "city_code",
+              "displayName": "City"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scenario_results"
+                    }
+                  },
+                  "Property": "p10"
+                }
+              },
+              "queryRef": "scenario_results.p10",
+              "nativeQueryRef": "p10",
+              "displayName": "P10"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scenario_results"
+                    }
+                  },
+                  "Property": "p50"
+                }
+              },
+              "queryRef": "scenario_results.p50",
+              "nativeQueryRef": "p50",
+              "displayName": "P50"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scenario_results"
+                    }
+                  },
+                  "Property": "p90"
+                }
+              },
+              "queryRef": "scenario_results.p90",
+              "nativeQueryRef": "p90",
+              "displayName": "P90"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scenario results (Monte Carlo P10 / P50 / P90, USD per year)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

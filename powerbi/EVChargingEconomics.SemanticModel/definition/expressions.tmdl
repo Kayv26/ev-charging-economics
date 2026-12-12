@@ -1,0 +1,5 @@
+/// Folder that holds raw\ reference\ clean\ model\ (change it if the project moves)
+expression DataFolder = "C:\ev-charging-economics\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d30c781f-6c19-5b96-bab0-95b5e3722a03
+
+	annotation PBI_ResultType = Text

@@ -1,0 +1,98 @@
+/// Palo Alto driver segments (K-means on 8 behaviour features, drivers with 10+ paid-era sessions).
+table segment_profile
+	lineageTag: d24d6cd3-3299-5569-b80f-7307d30a8466
+
+	column segment
+		dataType: string
+		lineageTag: 144f9e5d-b46b-523c-b80a-125abfcb6b09
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column drivers
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1be6a581-f1fe-502c-ae23-ee75a2892ce1
+		summarizeBy: sum
+		sourceColumn: drivers
+
+		annotation SummarizationSetBy = Automatic
+
+	column sessions
+		dataType: int64
+		formatString: #,0
+		lineageTag: d70e2404-0afa-5833-888d-df4620cbdbfa
+		summarizeBy: sum
+		sourceColumn: sessions
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_plug_h
+		dataType: double
+		formatString: 0.00
+		lineageTag: facdcb8c-b7bb-5d83-aa3a-7d95a806a56c
+		summarizeBy: none
+		sourceColumn: mean_plug_h
+
+		annotation SummarizationSetBy = Automatic
+
+	column idle_share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: f44b49e6-2007-50dc-9abb-4f246eaf6036
+		summarizeBy: none
+		sourceColumn: idle_share
+
+		annotation SummarizationSetBy = Automatic
+
+	column drivers_share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 21617a94-8a34-524e-bc6e-dcabf3003c72
+		summarizeBy: sum
+		sourceColumn: drivers_share
+
+		annotation SummarizationSetBy = Automatic
+
+	column sessions_share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b4e88bda-b5b7-509c-9c3a-014981d281b4
+		summarizeBy: sum
+		sourceColumn: sessions_share
+
+		annotation SummarizationSetBy = Automatic
+
+	column idle_hours_share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e1b39f3c-162c-5905-a5ce-fa7100840989
+		summarizeBy: sum
+		sourceColumn: idle_hours_share
+
+		annotation SummarizationSetBy = Automatic
+
+	column fees_share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 30de752a-dd13-55a6-93cb-89531b180339
+		summarizeBy: sum
+		sourceColumn: fees_share
+
+		annotation SummarizationSetBy = Automatic
+
+	partition segment_profile = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model\segment_profile.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Clean = Table.RenameColumns(Promoted, {{Table.ColumnNames(Promoted){0}, Text.Replace(Table.ColumnNames(Promoted){0}, "\uFEFF", "")}}),
+				    Kept = Table.SelectColumns(Clean, {"segment", "drivers", "sessions", "mean_plug_h", "idle_share", "drivers_share", "sessions_share", "idle_hours_share", "fees_share"}),
+				    Typed0 = Table.TransformColumnTypes(Kept, {{"segment", type text}, {"drivers", Int64.Type}, {"sessions", Int64.Type}, {"mean_plug_h", type number}, {"idle_share", type number}, {"drivers_share", type number}, {"sessions_share", type number}, {"idle_hours_share", type number}, {"fees_share", type number}}, "en-US"),
+				    Result = Typed0
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

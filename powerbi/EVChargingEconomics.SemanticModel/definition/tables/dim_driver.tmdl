@@ -1,0 +1,32 @@
+/// Palo Alto drivers with a behaviour segment.
+table dim_driver
+	lineageTag: 35a76dfd-77c6-5f8e-9e03-e4c87cbb3281
+
+	column user_id
+		dataType: string
+		lineageTag: da8ba9e4-3dc4-54f1-bd9e-5266af455ca2
+		summarizeBy: none
+		sourceColumn: user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: 7a94dfc2-2858-5947-980b-6bbdf21ecf3f
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_driver = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model\driver_segment.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Kept = Table.SelectColumns(Promoted, {"user_id", "segment"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"user_id", type text}, {"segment", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

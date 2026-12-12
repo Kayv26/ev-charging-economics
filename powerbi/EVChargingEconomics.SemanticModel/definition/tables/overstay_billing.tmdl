@@ -1,0 +1,62 @@
+/// Palo Alto, per site and year: sessions idling over 1 h and the share billed above the energy price.
+table overstay_billing
+	lineageTag: 875ac91a-4b6d-5d4e-9890-7b9778c35a94
+
+	column site_key
+		dataType: string
+		lineageTag: 7f892625-3b0d-5e59-9250-bf89eff77947
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: eaa96ea4-3ab7-572d-b617-266f1f2a25b4
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column long_overstay_sessions
+		dataType: double
+		formatString: #,0
+		lineageTag: c23a92b4-762b-546b-8e5c-7b219738f38d
+		summarizeBy: sum
+		sourceColumn: long_overstay_sessions
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_billed
+		dataType: double
+		formatString: 0.0%
+		lineageTag: df72159e-4064-5d81-b499-b8cf00c0cd4e
+		summarizeBy: none
+		sourceColumn: share_billed
+
+		annotation SummarizationSetBy = Automatic
+
+	column usd_per_overstay_hour
+		dataType: double
+		formatString: $0.00
+		lineageTag: cc9dfb04-64a5-5ce2-93f2-8fe88479862f
+		summarizeBy: none
+		sourceColumn: usd_per_overstay_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	partition overstay_billing = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model\overstay_billing.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Clean = Table.RenameColumns(Promoted, {{Table.ColumnNames(Promoted){0}, Text.Replace(Table.ColumnNames(Promoted){0}, "\uFEFF", "")}}),
+				    Kept = Table.SelectColumns(Clean, {"site_key", "year", "long_overstay_sessions", "share_billed", "usd_per_overstay_hour"}),
+				    Typed0 = Table.TransformColumnTypes(Kept, {{"site_key", type text}, {"year", Int64.Type}, {"long_overstay_sessions", type number}, {"share_billed", type number}, {"usd_per_overstay_hour", type number}}, "en-US"),
+				    Result = Typed0
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,94 @@
+/// Data-quality rules from the Excel workbook (DQ_Rules sheet) with the rows each touched.
+table dq_rules
+	lineageTag: 05072193-3797-59f4-8de6-f42052ed2083
+
+	column rule
+		dataType: string
+		sortByColumn: rule_order
+		lineageTag: dfdf2321-817b-57ed-a1e5-143e460c8a8a
+		summarizeBy: none
+		sourceColumn: rule
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_code
+		dataType: string
+		lineageTag: 83cab2d8-8b41-5ae5-927b-0c49fd4c30ac
+		summarizeBy: none
+		sourceColumn: city_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column check
+		dataType: string
+		lineageTag: 6110f8b7-bf6e-5cc7-bc9d-7de47fbfc884
+		summarizeBy: none
+		sourceColumn: check
+
+		annotation SummarizationSetBy = Automatic
+
+	column rows_affected
+		dataType: int64
+		formatString: #,0
+		lineageTag: f16eef07-4ca1-5947-b08d-0dc3c3678778
+		summarizeBy: sum
+		sourceColumn: rows_affected
+
+		annotation SummarizationSetBy = Automatic
+
+	column action
+		dataType: string
+		lineageTag: f879eb26-993c-52ba-8a9e-00835b3c013d
+		summarizeBy: none
+		sourceColumn: action
+
+		annotation SummarizationSetBy = Automatic
+
+	column why
+		dataType: string
+		lineageTag: 0cd8fee2-1498-53ce-ae9f-ea648dcd9658
+		summarizeBy: none
+		sourceColumn: why
+
+		annotation SummarizationSetBy = Automatic
+
+	column outcome
+		dataType: string
+		lineageTag: 0524d5c4-ac63-529a-8b76-fd091550cb75
+		summarizeBy: none
+		sourceColumn: outcome
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_label
+		dataType: string
+		sortByColumn: rule_order
+		lineageTag: 6b4f5faa-557a-5759-ab18-5c524b60462c
+		summarizeBy: none
+		sourceColumn: rule_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 017bc1ac-8d81-5db3-93c4-9c30fa19d1b0
+		summarizeBy: none
+		sourceColumn: rule_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dq_rules = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model\dq_rules.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Clean = Table.RenameColumns(Promoted, {{Table.ColumnNames(Promoted){0}, Text.Replace(Table.ColumnNames(Promoted){0}, "\uFEFF", "")}}),
+				    Kept = Table.SelectColumns(Clean, {"rule", "city_code", "check", "rows_affected", "action", "why", "outcome", "rule_label", "rule_order"}),
+				    Typed0 = Table.TransformColumnTypes(Kept, {{"rule", type text}, {"city_code", type text}, {"check", type text}, {"rows_affected", Int64.Type}, {"action", type text}, {"why", type text}, {"outcome", type text}, {"rule_label", type text}, {"rule_order", Int64.Type}}, "en-US"),
+				    Result = Typed0
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

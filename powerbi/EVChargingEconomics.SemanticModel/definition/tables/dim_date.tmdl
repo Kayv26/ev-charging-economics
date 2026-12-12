@@ -1,0 +1,94 @@
+/// Calendar Jul 2011 - Dec 2024.
+table dim_date
+	lineageTag: e898e6b7-19c2-5ac0-8e4f-b0132cef2f61
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isKey
+		lineageTag: bc2edcd8-1996-5d8f-bf06-2022ac625b56
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: b7a24b31-6a20-5475-92e4-f6d9015f5890
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Start'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 1a09568b-6009-515c-ab5e-6b1c42fea0c6
+		summarizeBy: none
+		sourceColumn: Month Start
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Start'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: bfb125f4-6d8e-5d67-9057-6232f6b9b2f7
+		summarizeBy: none
+		sourceColumn: Week Start
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 64d83100-c1f4-5af0-bb7a-fc1ed6c20a18
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9514a81d-3300-57b6-9a84-6adbed23e6ce
+		summarizeBy: none
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		dataType: string
+		lineageTag: 59b75f6b-e358-5c9b-9c43-fa797435d2e5
+		summarizeBy: none
+		sourceColumn: Weekday
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Weekend'
+		dataType: boolean
+		lineageTag: 5fa59dac-3278-5a6a-b370-58a039afd56d
+		summarizeBy: none
+		sourceColumn: Is Weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Dates = List.Dates(#date(2011, 7, 1), Duration.Days(#date(2024, 12, 31) - #date(2011, 7, 1)) + 1, #duration(1, 0, 0, 0)),
+				    T0 = Table.FromList(Dates, Splitter.SplitByNothing(), {"Date"}),
+				    T1 = Table.TransformColumnTypes(T0, {{"Date", type date}}),
+				    T2 = Table.AddColumn(T1, "Year", each Date.Year([Date]), Int64.Type),
+				    T3 = Table.AddColumn(T2, "Month Start", each Date.StartOfMonth([Date]), type date),
+				    T4 = Table.AddColumn(T3, "Week Start", each Date.StartOfWeek([Date], Day.Monday), type date),
+				    T5 = Table.AddColumn(T4, "Month", each Date.ToText([Date], "MMM", "en-US"), type text),
+				    T6 = Table.AddColumn(T5, "Month Number", each Date.Month([Date]), Int64.Type),
+				    T7 = Table.AddColumn(T6, "Weekday", each Date.ToText([Date], "ddd", "en-US"), type text),
+				    T8 = Table.AddColumn(T7, "Is Weekend", each Date.DayOfWeek([Date], Day.Monday) >= 5, type logical),
+				    T9 = Table.TransformColumnTypes(T8, {{"Date", type datetime}, {"Month Start", type datetime}, {"Week Start", type datetime}})
+				in
+				    T9
+
+	annotation PBI_ResultType = Table

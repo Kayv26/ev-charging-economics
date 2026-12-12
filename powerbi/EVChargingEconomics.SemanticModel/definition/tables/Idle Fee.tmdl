@@ -1,0 +1,19 @@
+/// What-if parameter (default 2.0)
+table 'Idle Fee'
+	lineageTag: 5db8a2f5-b60d-5f6c-aeae-06b751011daa
+
+	column 'Idle Fee USD per h'
+		dataType: double
+		formatString: $0.00
+		lineageTag: 7d3630f0-22c9-5bb4-add3-d22dd17361b4
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Idle Fee' = calculated
+		mode: import
+		source =
+				GENERATESERIES(0, 5, 0.5)
+
+	annotation PBI_Id = 54826db560be5d57be444803b661605d

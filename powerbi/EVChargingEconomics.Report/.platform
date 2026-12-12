@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "EVChargingEconomics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "aafda581-4fa3-5072-b336-ae37f190c650"
+  }
+}

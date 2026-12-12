@@ -1,0 +1,70 @@
+/// Data-quality scorecard, raw vs clean, per dimension and city (Excel DQ_Scorecard sheet).
+table dq_scorecard
+	lineageTag: 27112fbf-f11a-5609-8172-c18359610381
+
+	column dimension
+		dataType: string
+		sortByColumn: dim_order
+		lineageTag: e10ef629-7647-52fc-b2c9-040fe61691fe
+		summarizeBy: none
+		sourceColumn: dimension
+
+		annotation SummarizationSetBy = Automatic
+
+	column checked
+		dataType: string
+		lineageTag: 154fd96f-5a46-5aa7-8fa8-3f722df58ab6
+		summarizeBy: none
+		sourceColumn: checked
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_code
+		dataType: string
+		lineageTag: d2138ded-d192-5ddc-bf65-1b92077f7e69
+		summarizeBy: none
+		sourceColumn: city_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_before
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8af20c1f-8014-5d76-a90b-3807eb8014fc
+		summarizeBy: none
+		sourceColumn: score_before
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_after
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 2761f8f1-c4e6-5e10-b583-60010fda1588
+		summarizeBy: none
+		sourceColumn: score_after
+
+		annotation SummarizationSetBy = Automatic
+
+	column dim_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c72b446-b493-5bf3-8188-4bf604cbe790
+		summarizeBy: none
+		sourceColumn: dim_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dq_scorecard = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model\dq_scorecard.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Clean = Table.RenameColumns(Promoted, {{Table.ColumnNames(Promoted){0}, Text.Replace(Table.ColumnNames(Promoted){0}, "\uFEFF", "")}}),
+				    Kept = Table.SelectColumns(Clean, {"dimension", "checked", "city_code", "score_before", "score_after", "dim_order"}),
+				    Typed0 = Table.TransformColumnTypes(Kept, {{"dimension", type text}, {"checked", type text}, {"city_code", type text}, {"score_before", type number}, {"score_after", type number}, {"dim_order", Int64.Type}}, "en-US"),
+				    Result = Typed0
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

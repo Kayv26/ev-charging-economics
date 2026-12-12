@@ -1,0 +1,88 @@
+/// Difference-in-differences: overstay-fee sites vs the energy-fee-only site (Rinconada Library), weekly, HAC errors.
+table experiment_did
+	lineageTag: 86d6f090-414c-5d7f-8bc3-ae74aec73be8
+
+	column test
+		dataType: string
+		lineageTag: 8fab5297-ae3c-55be-99a0-ad8650ae8e5c
+		summarizeBy: none
+		sourceColumn: test
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric
+		dataType: string
+		lineageTag: 3348a762-d0c1-526d-a378-5d86eb4e0fa4
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column did
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: c4c05a0e-80f2-50f2-9d3a-f85b85581646
+		summarizeBy: none
+		sourceColumn: did
+
+		annotation SummarizationSetBy = Automatic
+
+	column ci_low
+		dataType: double
+		formatString: 0.00
+		lineageTag: 0b2313a1-5ace-51f6-87d0-8dae864c3446
+		summarizeBy: none
+		sourceColumn: ci_low
+
+		annotation SummarizationSetBy = Automatic
+
+	column ci_high
+		dataType: double
+		formatString: 0.00
+		lineageTag: 01e76367-2715-5561-8443-06f27ed8c130
+		summarizeBy: none
+		sourceColumn: ci_high
+
+		annotation SummarizationSetBy = Automatic
+
+	column p_value
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 5327403d-7d79-560c-9d5f-2210e34fe7b1
+		summarizeBy: none
+		sourceColumn: p_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column pre_treated_mean
+		dataType: double
+		formatString: 0.00
+		lineageTag: 1158f913-8a3b-577a-bcda-95c46f52fe36
+		summarizeBy: none
+		sourceColumn: pre_treated_mean
+
+		annotation SummarizationSetBy = Automatic
+
+	column weeks
+		dataType: int64
+		formatString: 0
+		lineageTag: 4372a98f-71f6-51e4-ab41-1f56345f871a
+		summarizeBy: none
+		sourceColumn: weeks
+
+		annotation SummarizationSetBy = Automatic
+
+	partition experiment_did = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model\experiment_did.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Clean = Table.RenameColumns(Promoted, {{Table.ColumnNames(Promoted){0}, Text.Replace(Table.ColumnNames(Promoted){0}, "\uFEFF", "")}}),
+				    Kept = Table.SelectColumns(Clean, {"test", "metric", "did", "ci_low", "ci_high", "p_value", "pre_treated_mean", "weeks"}),
+				    Typed0 = Table.TransformColumnTypes(Kept, {{"test", type text}, {"metric", type text}, {"did", type number}, {"ci_low", type number}, {"ci_high", type number}, {"p_value", type number}, {"pre_treated_mean", type number}, {"weeks", Int64.Type}}, "en-US"),
+				    Result = Typed0
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

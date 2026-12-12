@@ -1,0 +1,59 @@
+/// Charging sites (a car park or street block with one or more stations).
+table dim_site
+	lineageTag: 0693a15f-80e9-54e4-88b3-02c2ae2ca8df
+
+	column site_key
+		dataType: string
+		lineageTag: ee9247c6-9c65-5ae0-ae83-d193f310eafa
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_code
+		dataType: string
+		lineageTag: d6770e69-1ee4-530d-85cb-2244c1a59808
+		summarizeBy: none
+		sourceColumn: city_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_name
+		dataType: string
+		lineageTag: aa76e98d-d1a4-5cf6-ba90-c0cffe04997f
+		summarizeBy: none
+		sourceColumn: site_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column address
+		dataType: string
+		lineageTag: eef63d28-f1b3-574e-ab7d-729b87e72c50
+		summarizeBy: none
+		sourceColumn: address
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_label
+		dataType: string
+		lineageTag: 74687159-7751-5435-8fad-e605d96f85eb
+		summarizeBy: none
+		sourceColumn: site_label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_site = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\reference\site_register.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Clean = Table.RenameColumns(Promoted, {{Table.ColumnNames(Promoted){0}, Text.Replace(Table.ColumnNames(Promoted){0}, "\uFEFF", "")}}),
+				    Kept = Table.SelectColumns(Clean, {"site_key", "city_code", "site_name", "address"}),
+				    Typed0 = Table.TransformColumnTypes(Kept, {{"site_key", type text}, {"city_code", type text}, {"site_name", type text}, {"address", type text}}, "en-US"),
+				    Add_site_label = Table.AddColumn(Typed0, "site_label", each Text.Trim(Text.BeforeDelimiter([site_name], " (")) & " (" & [city_code] & ")", type text),
+				    Result = Add_site_label
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

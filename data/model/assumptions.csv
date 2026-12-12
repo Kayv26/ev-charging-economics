@@ -1,0 +1,15 @@
+assumption_id,value,low,high,unit,kind,source
+pa_price_kwh,0.23,0.23,0.23,USD/kWh,observed,Median billed fee/kWh in the data from Aug 2017; matches the city's 2017 announcement
+overstay_fee_h,2.0,2.0,2.0,USD/h,published,City of Palo Alto 2017: $2/h after a 20-minute grace period
+overstay_grace_h,0.3333333333333333,0.3333333333333333,0.3333333333333333,h,published,Same announcement: 20-minute grace period
+overstay_billed_share,0.95,0.6,1.0,share,observed,"Share of >1 h overstays billed above the energy price: 0.94-0.99 at strict sites, 0.55-0.68 at lenient ones"
+pa_energy_cost_kwh,0.2,0.15,0.25,USD/kWh,assumption,No 2019 tariff source found. High end = CPAU E-2 small commercial 2024 summer (0.149 commodity + 0.097 distribution + 0.005 public benefits); central/low assume lower 2019 and winter rates
+bo_energy_cost_kwh,0.12,0.1,0.15,USD/kWh,assumption,"Xcel Energy Colorado commercial average (secondary source, undated); wide range on purpose"
+network_fee_port_yr,264.0,200.0,330.0,USD/port/yr,assumption,"ChargePoint Commercial Cloud plan, State of Iowa contract price list (5-yr $1,319/port, 2020)"
+maintenance_port_yr,400.0,300.0,550.0,USD/port/yr,assumption,"Industry estimates of $600-800/port/yr including network fees, minus the network fee"
+port_capex,8000.0,5000.0,15000.0,USD/port,assumption,Installed Level 2 port incl. electrical work; varies widely by site - replace with vendor quotes
+capex_life_yr,10.0,8.0,12.0,years,assumption,Typical depreciation life for Level 2 equipment
+bo_tariff_first2h,1.0,1.0,1.0,USD/h,published,City of Boulder current Level 2 rate: $1/h for the first 2 h
+bo_tariff_after2h,2.5,2.5,2.5,USD/h,published,City of Boulder current Level 2 rate: $2.50/h after 2 h
+capture_share,0.7,0.4,0.9,share,assumption,Share of drivers turned away at a full site that an added port would serve
+sla_days,2.0,2.0,2.0,days,policy,Proposed repair SLA: outage fixed within 48 h of detection

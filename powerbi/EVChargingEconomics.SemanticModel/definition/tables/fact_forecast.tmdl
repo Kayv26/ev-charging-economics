@@ -1,0 +1,89 @@
+/// Boulder daily actuals (from Jul 2021) and the planning forecast to Dec 2024 with an 80% interval.
+table fact_forecast
+	lineageTag: d8cf9101-cfba-5e1f-9cf4-9ace3604b3aa
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 821dc269-0f56-51a5-9103-38650e9f5960
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric
+		dataType: string
+		lineageTag: ecb5ecf6-3961-51b9-aa07-90c121367779
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual
+		dataType: double
+		formatString: #,0
+		lineageTag: c2a000e9-9d8b-52f1-9ad1-453979260ff9
+		summarizeBy: sum
+		sourceColumn: actual
+
+		annotation SummarizationSetBy = Automatic
+
+	column forecast
+		dataType: double
+		formatString: #,0
+		lineageTag: a9eaf996-07f9-5ad0-8f75-3416ead3c23f
+		summarizeBy: sum
+		sourceColumn: forecast
+
+		annotation SummarizationSetBy = Automatic
+
+	column p10
+		dataType: double
+		formatString: #,0
+		lineageTag: d99eab8a-dbf2-5c7e-9573-484b04c08109
+		summarizeBy: sum
+		sourceColumn: p10
+
+		annotation SummarizationSetBy = Automatic
+
+	column p90
+		dataType: double
+		formatString: #,0
+		lineageTag: de4dd746-746a-5dac-9df2-5b5e1446c113
+		summarizeBy: sum
+		sourceColumn: p90
+
+		annotation SummarizationSetBy = Automatic
+
+	column model
+		dataType: string
+		lineageTag: d307a81b-b202-551c-894d-0563f1966d18
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column forecast_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ae7c35fa-3a4d-5477-bc99-79dbeccccfd9
+		summarizeBy: none
+		sourceColumn: forecast_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_forecast = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model\forecast_daily.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Clean = Table.RenameColumns(Promoted, {{Table.ColumnNames(Promoted){0}, Text.Replace(Table.ColumnNames(Promoted){0}, "\uFEFF", "")}}),
+				    Kept = Table.SelectColumns(Clean, {"date", "metric", "actual", "forecast", "p10", "p90", "model"}),
+				    Typed0 = Table.TransformColumnTypes(Kept, {{"date", type datetime}, {"metric", type text}, {"actual", type number}, {"forecast", type number}, {"p10", type number}, {"p90", type number}, {"model", type text}}, "en-US"),
+				    Add_forecast_date = Table.AddColumn(Typed0, "forecast_date", each DateTime.From(DateTime.Date([date])), type datetime),
+				    Result = Add_forecast_date
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "dq_23",
+  "position": {
+    "x": 216,
+    "y": 480,
+    "z": 23,
+    "height": 232,
+    "width": 1048,
+    "tabOrder": 23
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_rules"
+                    }
+                  },
+                  "Property": "rule"
+                }
+              },
+              "queryRef": "dq_rules.rule",
+              "nativeQueryRef": "rule",
+              "displayName": "Rule"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_rules"
+                    }
+                  },
+                  "Property": "rule_label"
+                }
+              },
+              "queryRef": "dq_rules.rule_label",
+              "nativeQueryRef": "rule_label",
+              "displayName": "Check"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_rules"
+                    }
+                  },
+                  "Property": "rows_affected"
+                }
+              },
+              "queryRef": "dq_rules.rows_affected",
+              "nativeQueryRef": "rows_affected",
+              "displayName": "Rows"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_rules"
+                    }
+                  },
+                  "Property": "action"
+                }
+              },
+              "queryRef": "dq_rules.action",
+              "nativeQueryRef": "action",
+              "displayName": "Action"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_rules"
+                    }
+                  },
+                  "Property": "why"
+                }
+              },
+              "queryRef": "dq_rules.why",
+              "nativeQueryRef": "why",
+              "displayName": "Why it matters"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rules applied'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

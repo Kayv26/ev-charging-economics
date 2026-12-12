@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "ops_23",
+  "position": {
+    "x": 216,
+    "y": 480,
+    "z": 23,
+    "height": 232,
+    "width": 518,
+    "tabOrder": 23
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_outage"
+                    }
+                  },
+                  "Property": "outage_id"
+                }
+              },
+              "queryRef": "fact_outage.outage_id",
+              "nativeQueryRef": "outage_id",
+              "displayName": "Outage"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_station"
+                    }
+                  },
+                  "Property": "station_key"
+                }
+              },
+              "queryRef": "dim_station.station_key",
+              "nativeQueryRef": "station_key",
+              "displayName": "Station"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_outage"
+                    }
+                  },
+                  "Property": "start"
+                }
+              },
+              "queryRef": "fact_outage.start",
+              "nativeQueryRef": "start",
+              "displayName": "Start"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_outage"
+                    }
+                  },
+                  "Property": "end"
+                }
+              },
+              "queryRef": "fact_outage.end",
+              "nativeQueryRef": "end",
+              "displayName": "End"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_outage"
+                    }
+                  },
+                  "Property": "days"
+                }
+              },
+              "queryRef": "fact_outage.days",
+              "nativeQueryRef": "days",
+              "displayName": "Days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_outage"
+                    }
+                  },
+                  "Property": "lost_sessions"
+                }
+              },
+              "queryRef": "fact_outage.lost_sessions",
+              "nativeQueryRef": "lost_sessions",
+              "displayName": "Sessions lost"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Silent outages, largest first'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

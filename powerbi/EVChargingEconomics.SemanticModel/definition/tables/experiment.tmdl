@@ -1,0 +1,88 @@
+/// Interrupted time series of the Aug 2017 fee on a fixed panel of 17 stations, plus a placebo year.
+table experiment
+	lineageTag: af6bb002-85f9-55d2-ada4-350b7dde24f0
+
+	column test
+		dataType: string
+		lineageTag: 08d6ca7d-34c2-53bf-a74a-3299dc2b542e
+		summarizeBy: none
+		sourceColumn: test
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric
+		dataType: string
+		lineageTag: 35ac89b0-35c4-52ca-bf35-0bc0fcabd4fa
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column effect_pct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: fd9781c6-a11a-587d-a815-4acd38b9db06
+		summarizeBy: none
+		sourceColumn: effect_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column ci_pct_low
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 64e91ad5-042e-5c00-817a-114b10b46598
+		summarizeBy: none
+		sourceColumn: ci_pct_low
+
+		annotation SummarizationSetBy = Automatic
+
+	column ci_pct_high
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 625138d2-6eb1-5dab-8a44-de6b5aec99f2
+		summarizeBy: none
+		sourceColumn: ci_pct_high
+
+		annotation SummarizationSetBy = Automatic
+
+	column p_value
+		dataType: double
+		formatString: 0.0000
+		lineageTag: f9c864ee-efcf-5e99-901e-15cfdf6f6c6e
+		summarizeBy: none
+		sourceColumn: p_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column test_label
+		dataType: string
+		lineageTag: eba3f0a9-300a-59f7-9ba4-c0b4e64042da
+		summarizeBy: none
+		sourceColumn: test_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric_label
+		dataType: string
+		lineageTag: 6b7118e1-6aa1-592f-be70-0ad59575584a
+		summarizeBy: none
+		sourceColumn: metric_label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition experiment = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model\experiment_its.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Clean = Table.RenameColumns(Promoted, {{Table.ColumnNames(Promoted){0}, Text.Replace(Table.ColumnNames(Promoted){0}, "\uFEFF", "")}}),
+				    Kept = Table.SelectColumns(Clean, {"test", "metric", "effect_pct", "ci_pct_low", "ci_pct_high", "p_value"}),
+				    Typed0 = Table.TransformColumnTypes(Kept, {{"test", type text}, {"metric", type text}, {"effect_pct", type number}, {"ci_pct_low", type number}, {"ci_pct_high", type number}, {"p_value", type number}}, "en-US"),
+				    Add_test_label = Table.AddColumn(Typed0, "test_label", each if Text.StartsWith([test], "fee") then "Fee, Aug 2017" else "Placebo, Aug 2016", type text),
+				    Add_metric_label = Table.AddColumn(Add_test_label, "metric_label", each Record.FieldOrDefault([sessions_per_station = "Sessions per station", idle_h = "Idle h per session", long_idle = "Sessions idle > 2 h", plug_h = "Plug-in h per session", drivers = "Active drivers"], [metric], [metric]), type text),
+				    Result = Add_metric_label
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

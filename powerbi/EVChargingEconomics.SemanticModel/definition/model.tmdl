@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table dim_date
+ref table dim_city
+ref table dim_driver
+ref table fact_session
+ref table fact_site_hour
+ref table fact_outage
+ref table fact_forecast
+ref table forecast_scores
+ref table site_pnl
+ref table scenario_results
+ref table assumptions
+ref table experiment
+ref table segment_profile
+ref table dim_site
+ref table dim_station
+ref table experiment_did
+ref table overstay_billing
+ref table dq_rules
+ref table dq_scorecard
+ref table dq_reconciliation
+ref table 'Idle Fee'
+ref table 'Idle Response'
+ref table 'Energy Cost'
+ref table _Measures

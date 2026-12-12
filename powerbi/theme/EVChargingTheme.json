@@ -1,0 +1,73 @@
+{
+  "name": "EV Charging Economics - Night",
+  "dataColors": ["#FF3D8B", "#FFA51F", "#A78BFA", "#2DD4BF", "#F472B6", "#FBBF24", "#818CF8", "#8E7AA6"],
+  "foreground": "#F4ECFA",
+  "foregroundNeutralSecondary": "#B9A8CC",
+  "foregroundNeutralTertiary": "#8E7AA6",
+  "background": "#1E1030",
+  "backgroundLight": "#24143A",
+  "backgroundNeutral": "#3B2352",
+  "tableAccent": "#FF3D8B",
+  "good": "#2DD4BF",
+  "neutral": "#FFA51F",
+  "bad": "#FF3D8B",
+  "maximum": "#FF3D8B",
+  "center": "#7A2E6E",
+  "minimum": "#2B1742",
+  "textClasses": {
+    "title": {"fontFace": "'Montserrat SemiBold', Montserrat, 'Segoe UI', sans-serif", "fontSize": 11, "color": "#E9DFF2"},
+    "header": {"fontFace": "'Montserrat SemiBold', Montserrat, 'Segoe UI', sans-serif", "fontSize": 11, "color": "#F4ECFA"},
+    "label": {"fontFace": "Montserrat, 'Segoe UI', sans-serif", "fontSize": 9, "color": "#B9A8CC"},
+    "callout": {"fontFace": "'Montserrat SemiBold', Montserrat, 'Segoe UI', sans-serif", "fontSize": 26, "color": "#FFFFFF"},
+    "largeTitle": {"fontFace": "'Montserrat Bold', Montserrat, 'Segoe UI', sans-serif", "fontSize": 18, "color": "#FFFFFF"}
+  },
+  "visualStyles": {
+    "*": {"*": {
+      "background": [{"show": true, "color": {"solid": {"color": "#1E1030"}}, "transparency": 0}],
+      "border": [{"show": true, "color": {"solid": {"color": "#3B2352"}}, "radius": 14, "width": 1}],
+      "dropShadow": [{"show": true, "color": {"solid": {"color": "#000000"}}, "position": "Outer", "preset": "Custom", "shadowSpread": 0, "shadowBlur": 18, "angle": 90, "shadowDistance": 4, "transparency": 55}],
+      "padding": [{"top": 10, "bottom": 10, "left": 12, "right": 12}],
+      "visualHeader": [{"show": true, "background": {"solid": {"color": "#1E1030"}}, "foreground": {"solid": {"color": "#B9A8CC"}}, "border": {"solid": {"color": "#1E1030"}}}],
+      "visualTooltip": [{"titleFontColor": {"solid": {"color": "#B9A8CC"}}, "valueFontColor": {"solid": {"color": "#FFFFFF"}}, "background": {"solid": {"color": "#2B1742"}}, "fontFamily": "Montserrat"}],
+      "title": [{"show": true, "fontFamily": "'Montserrat SemiBold', Montserrat, 'Segoe UI', sans-serif", "fontSize": 11, "fontColor": {"solid": {"color": "#E9DFF2"}}, "alignment": "left"}],
+      "valueAxis": [{"labelColor": {"solid": {"color": "#8E7AA6"}}, "fontFamily": "Montserrat", "fontSize": 8, "showAxisTitle": false, "gridlineShow": true, "gridlineColor": {"solid": {"color": "#2E1F42"}}, "gridlineThickness": 1, "gridlineStyle": "dotted"}],
+      "categoryAxis": [{"labelColor": {"solid": {"color": "#8E7AA6"}}, "fontFamily": "Montserrat", "fontSize": 8, "showAxisTitle": false, "gridlineShow": false}],
+      "legend": [{"show": true, "position": "TopLeft", "showTitle": false, "labelColor": {"solid": {"color": "#B9A8CC"}}, "fontFamily": "Montserrat", "fontSize": 9}],
+      "labels": [{"color": {"solid": {"color": "#E9DFF2"}}, "fontFamily": "Montserrat", "fontSize": 8}]
+    }},
+    "page": {"*": {
+      "background": [{"color": {"solid": {"color": "#120A1C"}}, "transparency": 0}],
+      "outspace": [{"color": {"solid": {"color": "#0C0614"}}, "transparency": 0}]
+    }},
+    "lineChart": {"*": {"lineStyles": [{"strokeWidth": 3, "showMarker": false, "lineChartType": "smooth"}]}},
+    "clusteredBarChart": {"*": {"dataLabels": [{"show": false}]}},
+    "clusteredColumnChart": {"*": {"dataLabels": [{"show": false}]}},
+    "card": {"*": {
+      "labels": [{"fontSize": 26, "color": {"solid": {"color": "#FFFFFF"}}, "fontFamily": "'Montserrat SemiBold', Montserrat, 'Segoe UI', sans-serif"}],
+      "categoryLabels": [{"show": false}],
+      "title": [{"fontSize": 9, "fontColor": {"solid": {"color": "#B9A8CC"}}}]
+    }},
+    "tableEx": {"*": {
+      "grid": [{"gridHorizontal": true, "gridHorizontalColor": {"solid": {"color": "#2E1F42"}}, "gridVertical": false, "outlineColor": {"solid": {"color": "#3B2352"}}, "rowPadding": 4, "textSize": 9}],
+      "columnHeaders": [{"fontColor": {"solid": {"color": "#FFFFFF"}}, "backColor": {"solid": {"color": "#2B1742"}}, "fontFamily": "'Montserrat SemiBold', Montserrat, 'Segoe UI', sans-serif", "fontSize": 9, "outline": "BottomOnly", "outlineColor": {"solid": {"color": "#FF3D8B"}}}],
+      "values": [{"fontColorPrimary": {"solid": {"color": "#E9DFF2"}}, "backColorPrimary": {"solid": {"color": "#1E1030"}}, "fontColorSecondary": {"solid": {"color": "#E9DFF2"}}, "backColorSecondary": {"solid": {"color": "#24143A"}}, "fontFamily": "Montserrat", "fontSize": 9}],
+      "total": [{"fontColor": {"solid": {"color": "#FFFFFF"}}, "backColor": {"solid": {"color": "#2B1742"}}, "fontFamily": "'Montserrat SemiBold', Montserrat, 'Segoe UI', sans-serif"}]
+    }},
+    "slicer": {"*": {
+      "data": [{"mode": "Dropdown"}],
+      "header": [{"show": false}],
+      "items": [{"fontColor": {"solid": {"color": "#F4ECFA"}}, "background": {"solid": {"color": "#24143A"}}, "fontFamily": "Montserrat", "textSize": 10, "outline": "None"}],
+      "selection": [{"singleSelect": true}]
+    }},
+    "pageNavigator": {"*": {
+      "fill": [{"show": true, "fillColor": {"solid": {"color": "#1E1030"}}, "transparency": 0}],
+      "text": [{"show": true, "fontColor": {"solid": {"color": "#B9A8CC"}}, "fontFamily": "'Montserrat SemiBold', Montserrat, 'Segoe UI', sans-serif", "fontSize": 10}],
+      "outline": [{"show": true, "lineColor": {"solid": {"color": "#3B2352"}}, "roundEdge": 16}]
+    }},
+    "textbox": {"*": {
+      "background": [{"show": false}],
+      "border": [{"show": false}],
+      "dropShadow": [{"show": false}]
+    }}
+  }
+}

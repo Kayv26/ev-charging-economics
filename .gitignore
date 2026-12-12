@@ -1,0 +1,22 @@
+# Large or regenerated data (see README: run the pipeline to rebuild)
+data/raw/
+data/clean/
+data/_load/
+excel/*.xlsx
+!excel/*_template.xlsx
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Power BI local state
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf
+*.pbix
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/

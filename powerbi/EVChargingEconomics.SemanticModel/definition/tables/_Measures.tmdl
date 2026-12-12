@@ -1,0 +1,447 @@
+/// All measures, grouped in display folders
+table _Measures
+	lineageTag: 9bfc8eba-3478-5abb-93e4-8a790ca727e4
+
+	/// Clean charging sessions.
+	measure Sessions = COUNTROWS(fact_session)
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: ed6765c1-c5ab-5a44-abea-a527f5689f41
+
+	/// Energy delivered.
+	measure 'Energy kWh' = SUM(fact_session[energy_kwh])
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: f9d24339-8c26-581c-92a0-30c4c7015395
+
+	/// Energy delivered, MWh.
+	measure 'Energy MWh' = DIVIDE([Energy kWh], 1000)
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: dc70ffad-6db4-5ecc-975d-b30fff2934a4
+
+	/// Hours cars were plugged in (occupying a port).
+	measure 'Plug-in Hours' = SUM(fact_session[total_hours])
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: d7943555-b53a-510b-9fc8-344c2a791a6c
+
+	/// Plugged in but no longer charging.
+	measure 'Idle Hours' = SUM(fact_session[idle_hours])
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: 5923c6bf-43af-54bc-9de8-c763fce47954
+
+	/// Share of plugged-in time spent not charging.
+	measure 'Idle Share' = DIVIDE([Idle Hours], [Plug-in Hours])
+		formatString: 0.0%
+		displayFolder: Core
+		lineageTag: f47db179-365e-5f9f-88fa-43dd7b045c80
+
+	/// Mean idle hours per session.
+	measure 'Avg Idle h' = DIVIDE([Idle Hours], [Sessions])
+		formatString: 0.00
+		displayFolder: Core
+		lineageTag: f89158b4-9c5f-50b3-a44f-a72d27f05f46
+
+	/// Share of sessions idling more than 2 hours after charging finished.
+	measure 'Long Idle Share' = DIVIDE(CALCULATE([Sessions], fact_session[idle_hours] > 2), [Sessions])
+		formatString: 0.0%
+		displayFolder: Core
+		lineageTag: 74b72805-343d-5da9-a9f2-0cb4ac3ec7ec
+
+	/// Fees billed (Palo Alto only; Boulder publishes none).
+	measure 'Revenue USD' = SUM(fact_session[fee_usd])
+		formatString: $#,0
+		displayFolder: Core
+		lineageTag: 162767f4-c29d-5f0e-a648-1f0840531084
+
+	/// Distinct driver accounts (Palo Alto only).
+	measure Drivers = DISTINCTCOUNT(fact_session[user_id])
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: d9863a93-769b-5d9b-9b3b-4803e8352fb7
+
+	/// Port-hours that existed.
+	measure 'Port-hours Available' = SUM(fact_site_hour[available_ph])
+		formatString: #,0
+		displayFolder: Capacity
+		lineageTag: ca4953c1-2ef8-5ad8-9e2d-fe186a219ab1
+
+	/// Share of port-hours with a car plugged in.
+	measure Occupancy = DIVIDE(SUM(fact_site_hour[occupied_ph]), [Port-hours Available])
+		formatString: 0.0%
+		displayFolder: Capacity
+		lineageTag: 2a2cc4f4-7ab1-5598-bb45-0790132c13eb
+
+	/// Share of port-hours delivering energy.
+	measure 'Charging Utilisation' = DIVIDE(SUM(fact_site_hour[charging_ph]), [Port-hours Available])
+		formatString: 0.0%
+		displayFolder: Capacity
+		lineageTag: 6893c029-4301-51ef-8532-48e983e0e769
+
+	/// Hours when every port at a site was occupied.
+	measure 'Full Hours' = SUM(fact_site_hour[full_h])
+		formatString: #,0
+		displayFolder: Capacity
+		lineageTag: 302542fd-f6ad-5186-bb98-0e352b5d7000
+
+	/// Full hours during which at least one car had already finished charging.
+	measure 'Blocked Hours' = SUM(fact_site_hour[blocked_h])
+		formatString: #,0
+		displayFolder: Capacity
+		lineageTag: a1f5a29a-b5d4-5054-99a8-083373e9e854
+
+	/// How much of the 'no free port' time was caused by idle cars.
+	measure 'Blocked Share of Full' = DIVIDE([Blocked Hours], [Full Hours])
+		formatString: 0.0%
+		displayFolder: Capacity
+		lineageTag: cdf1e253-e950-5d7a-859a-ac86678e0a28
+
+	/// Occupancy for months with at least 20 days of data (drops the 12-hour stub on 1 Dec 2023). Used by sparklines.
+	measure 'Occupancy Trend' = IF(CALCULATE(DISTINCTCOUNT(fact_site_hour[date])) >= 20, [Occupancy])
+		formatString: 0.0%
+		displayFolder: Capacity
+		lineageTag: 0ddec0a7-4347-5e0d-b0c8-6849d0c0ca24
+
+	/// Blocked share for months with at least 20 days of data. Used by sparklines.
+	measure 'Blocked Trend' = IF(CALCULATE(DISTINCTCOUNT(fact_site_hour[date])) >= 20, [Blocked Share of Full])
+		formatString: 0.0%
+		displayFolder: Capacity
+		lineageTag: 39837f21-ca22-51f1-b9fe-f581d9234d66
+
+	/// Rank among the sites in the current selection.
+	measure 'Site Rank by Full Hours' = IF(HASONEVALUE(dim_site[site_key]), RANKX(ALLSELECTED(dim_site[site_key]), [Full Hours], , DESC, Dense))
+		formatString: 0
+		displayFolder: Capacity
+		lineageTag: bb2984fa-6b54-5e17-9b4f-a974c74d7a8d
+
+	/// Same period last year.
+	measure 'Sessions PY' = CALCULATE([Sessions], SAMEPERIODLASTYEAR(dim_date[Date]))
+		formatString: #,0
+		displayFolder: Time Intelligence
+		lineageTag: 9384f1a8-a13a-578b-99f0-618a0df52d36
+
+	/// Year-over-year change (hidden when last year had under 1,000 sessions, e.g. the 2011-12 launch).
+	measure 'Sessions YoY %' = IF([Sessions PY] >= 1000 && NOT ISBLANK([Sessions]), DIVIDE([Sessions] - [Sessions PY], [Sessions PY]))
+		formatString: 0.0%
+		displayFolder: Time Intelligence
+		lineageTag: 631a8702-ece2-5f09-ae77-b6592c94d35e
+
+	/// Previous month.
+	measure 'Sessions PM' = CALCULATE([Sessions], DATEADD(dim_date[Date], -1, MONTH))
+		formatString: #,0
+		displayFolder: Time Intelligence
+		lineageTag: 63e96d14-0269-5b47-a5b4-abf5ca33e275
+
+	/// Month-over-month change.
+	measure 'Sessions MoM %' = IF([Sessions PM] > 0, DIVIDE([Sessions] - [Sessions PM], [Sessions PM]))
+		formatString: 0.0%
+		displayFolder: Time Intelligence
+		lineageTag: ba719dbb-1943-5314-b682-d431bf0aa2dc
+
+	/// Year to date.
+	measure 'Sessions YTD' = TOTALYTD([Sessions], dim_date[Date])
+		formatString: #,0
+		displayFolder: Time Intelligence
+		lineageTag: 8df14687-5d0c-5667-985e-65d1bbf32c49
+
+	/// Trailing 28 days.
+	measure 'Sessions Rolling 28D' = CALCULATE([Sessions], DATESINPERIOD(dim_date[Date], MAX(dim_date[Date]), -28, DAY))
+		formatString: #,0
+		displayFolder: Time Intelligence
+		lineageTag: e77e31f9-4ee9-54e3-8e4b-02a98b3ebca2
+
+	/// Year-over-year change in energy.
+	measure 'Energy kWh YoY %' = VAR py = CALCULATE([Energy kWh], SAMEPERIODLASTYEAR(dim_date[Date])) RETURN IF(py > 0, DIVIDE([Energy kWh] - py, py))
+		formatString: 0.0%
+		displayFolder: Time Intelligence
+		lineageTag: 3973b9e4-5fb3-5e2c-ab75-c8dca89b1686
+
+	/// Palo Alto mean idle hours per session.
+	measure 'PA Avg Idle h' = CALCULATE([Avg Idle h], dim_city[city_code] = "PA")
+		formatString: 0.00
+		displayFolder: Pricing
+		lineageTag: e472847f-c517-56de-a9cb-1a42274770f3
+
+	/// Palo Alto sessions.
+	measure 'PA Sessions' = CALCULATE([Sessions], dim_city[city_code] = "PA")
+		formatString: #,0
+		displayFolder: Pricing
+		lineageTag: 801306b7-43df-507c-931b-b607625d9205
+
+	/// Palo Alto, 12 months before the Aug 2017 fee.
+	measure 'Idle h Before Fee' = CALCULATE([Avg Idle h], REMOVEFILTERS(fact_session), dim_city[city_code] = "PA", dim_date[Date] >= DATE(2016, 8, 1), dim_date[Date] < DATE(2017, 8, 1))
+		formatString: 0.00
+		displayFolder: Pricing
+		lineageTag: a68f19e7-41e4-5e57-a6ad-02e2c6babd50
+
+	/// Palo Alto, 12 months after the fee.
+	measure 'Idle h After Fee' = CALCULATE([Avg Idle h], REMOVEFILTERS(fact_session), dim_city[city_code] = "PA", dim_date[Date] >= DATE(2017, 8, 1), dim_date[Date] < DATE(2018, 8, 1))
+		formatString: 0.00
+		displayFolder: Pricing
+		lineageTag: e7401d07-3016-5cea-a39b-5f7ae0cdb1dd
+
+	/// Simple before/after change (the notebook's ITS and DiD control for trend and season).
+	measure 'Idle Change After Fee' = DIVIDE([Idle h After Fee] - [Idle h Before Fee], [Idle h Before Fee])
+		formatString: 0.0%
+		displayFolder: Pricing
+		lineageTag: 658073fa-3431-5c8a-b045-3f516c5017ca
+
+	/// Fee effect on idle h per session, interrupted time series (trend, season, HAC errors).
+	measure 'ITS Idle Effect' = CALCULATE(MAX(experiment[effect_pct]), experiment[test] = "fee_introduction_2017-08-01", experiment[metric] = "idle_h")
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Pricing
+		lineageTag: 0ab16f9b-c9a0-57e2-80f1-bee80601249c
+
+	/// Fee effect on sessions per station, interrupted time series.
+	measure 'ITS Sessions Effect' = CALCULATE(MAX(experiment[effect_pct]), experiment[test] = "fee_introduction_2017-08-01", experiment[metric] = "sessions_per_station")
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Pricing
+		lineageTag: c89f445f-baa2-5ebd-b23b-586a50491196
+
+	/// Extra change in idle h per session at overstay-fee sites vs the energy-fee-only site.
+	measure 'DiD Idle h' = CALCULATE(MAX(experiment_did[did]), experiment_did[metric] = "idle_hours")
+		formatString: +0.00" h";-0.00" h";0.00" h"
+		displayFolder: Pricing
+		lineageTag: 3b2f181d-3839-5450-940e-7a09a43ee7f2
+
+	/// Share of sessions idling over 1 h that were billed an overstay fee (paid era).
+	measure 'Billed Share' = DIVIDE(SUMX(overstay_billing, overstay_billing[long_overstay_sessions] * overstay_billing[share_billed]), SUM(overstay_billing[long_overstay_sessions]))
+		formatString: 0%
+		displayFolder: Pricing
+		lineageTag: ab0e04a4-c504-5b6a-a5fa-8a0bde8229ac
+
+	/// Share of drivers in the segment.
+	measure 'Segment Driver Share' = SUM(segment_profile[drivers_share])
+		formatString: 0.0%
+		displayFolder: Pricing
+		lineageTag: d2fc03d4-0eb0-5317-b2c0-cc6f5e6ed7f7
+
+	/// Share of idle hours caused by the segment.
+	measure 'Segment Idle Share' = SUM(segment_profile[idle_hours_share])
+		formatString: 0.0%
+		displayFolder: Pricing
+		lineageTag: 92980abb-f9a3-55d8-8861-fd1ab9d954ff
+
+	/// Boulder actual sessions.
+	measure 'Forecast Actual Sessions' = CALCULATE(SUM(fact_forecast[actual]), fact_forecast[metric] = "sessions")
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: 27342e46-1ba1-5581-ab60-a03be01e58db
+
+	/// Planning forecast.
+	measure 'Forecast Sessions' = CALCULATE(SUM(fact_forecast[forecast]), fact_forecast[metric] = "sessions")
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: a391f374-0ac4-5362-bf65-c09140e17add
+
+	/// Lower bound of the 80% interval.
+	measure 'Forecast P10' = CALCULATE(SUM(fact_forecast[p10]), fact_forecast[metric] = "sessions")
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: 32479e69-5129-5368-8657-0b2da2c2b9de
+
+	/// Upper bound of the 80% interval.
+	measure 'Forecast P90' = CALCULATE(SUM(fact_forecast[p90]), fact_forecast[metric] = "sessions")
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: 57846164-28e3-52f9-afdc-981ab3864e16
+
+	/// Total 2024 forecast. Ignores date selections, so clicking a week on the chart does not change it.
+	measure 'Forecast Sessions 2024' = CALCULATE([Forecast Sessions], REMOVEFILTERS(dim_date), dim_date[Year] = 2024)
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: 5bedcc9e-993c-51b0-8881-cb00e1a4a91b
+
+	/// Dec 2022 - Nov 2023, the model's training series (the export's last partial day is dropped).
+	measure 'Actual Sessions Last 12M' = CALCULATE([Forecast Actual Sessions], REMOVEFILTERS(dim_date), dim_date[Date] >= DATE(2022, 12, 1), dim_date[Date] < DATE(2023, 12, 1))
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: 86d1b873-552b-5a5e-9a31-687aba691cb5
+
+	/// Implied growth if the 2022-23 trend continues.
+	measure 'Forecast Growth vs Last 12M' = VAR f = [Forecast Sessions 2024] VAR a = [Actual Sessions Last 12M] RETURN IF(NOT ISBLANK(f) && a > 0, DIVIDE(f, a) - 1)
+		formatString: 0.0%
+		displayFolder: Forecast
+		lineageTag: a008d155-9e33-537c-bf8d-390ba018aa0f
+
+	/// Weekly actual sessions, full weeks only (partial first/last weeks would show as false dips).
+	measure 'Wk Actual' = IF(CALCULATE(COUNT(fact_forecast[actual]), fact_forecast[metric] = "sessions") = 7, [Forecast Actual Sessions])
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: 2641c974-179a-57bd-9f1c-ba27d9118697
+
+	/// Weekly forecast, full weeks only.
+	measure 'Wk Forecast' = IF(CALCULATE(COUNT(fact_forecast[forecast]), fact_forecast[metric] = "sessions") = 7, [Forecast Sessions])
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: 0e9fcd27-4f7a-5944-8954-d491b80a28d4
+
+	/// Weekly P10, full weeks only.
+	measure 'Wk P10' = IF(CALCULATE(COUNT(fact_forecast[p10]), fact_forecast[metric] = "sessions") = 7, [Forecast P10])
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: 67ef66c2-b9a4-506d-8a10-6b39aeae3dcd
+
+	/// Weekly P90, full weeks only.
+	measure 'Wk P90' = IF(CALCULATE(COUNT(fact_forecast[p90]), fact_forecast[metric] = "sessions") = 7, [Forecast P90])
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: 2fd1894f-4e88-5fe4-99cf-e042fc69a3dc
+
+	/// Lowest weighted absolute % error, 28-day backtest, sessions.
+	measure 'Best 4-week WAPE' = CALCULATE(MIN(forecast_scores[WAPE]), REMOVEFILTERS(forecast_scores), forecast_scores[metric] = "sessions", forecast_scores[horizon_days] = 28)
+		formatString: 0.0%
+		displayFolder: Forecast
+		lineageTag: ee1b7f34-ddb5-5208-acb2-00e975f9725f
+
+	/// Error vs the naive same-weekday forecast, 28-day backtest (negative = better).
+	measure 'MAE vs Naive 28d' = CALCULATE(MIN(forecast_scores[MAE_vs_naive]), forecast_scores[metric] = "sessions", forecast_scores[horizon_days] = 28)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Forecast
+		lineageTag: 27155ffd-d7e2-5560-9638-566b5ba5b3cc
+
+	/// Detected silent outages.
+	measure Outages = COUNTROWS(fact_outage)
+		formatString: #,0
+		displayFolder: Outages
+		lineageTag: 89755126-31cd-5953-bb1b-b0602322251b
+
+	/// Station-days lost to outages.
+	measure 'Outage Days' = SUM(fact_outage[days])
+		formatString: #,0
+		displayFolder: Outages
+		lineageTag: c40742b1-cf9b-5d87-8a03-9992ae30fd21
+
+	/// Sessions that the outage stations would normally have served.
+	measure 'Lost Sessions' = SUM(fact_outage[lost_sessions])
+		formatString: #,0
+		displayFolder: Outages
+		lineageTag: 82a34192-f620-5ef8-a3c8-4d1214438653
+
+	/// Lost sessions as a share of demand.
+	measure 'Lost Session Share' = DIVIDE([Lost Sessions], [Lost Sessions] + [Sessions])
+		formatString: 0.0%
+		displayFolder: Outages
+		lineageTag: 08365d70-69d4-5788-8fa2-26c49304ac92
+
+	/// What-if: electricity cost.
+	measure 'Energy Cost Value' = SELECTEDVALUE('Energy Cost'[Energy Cost USD per kWh], 0.20)
+		formatString: $0.00
+		displayFolder: Financial
+		lineageTag: c8f0b9f2-b408-550b-af6f-1337f4c9d3cd
+
+	/// Reference-year site margin: Palo Alto at the selected electricity cost, Boulder at its own $0.12/kWh assumption; network $264 and maintenance $400 per port per year.
+	measure 'Site Margin at Energy Cost' = SUMX(site_pnl, site_pnl[revenue] - site_pnl[kwh] * IF(site_pnl[city_code] = "PA", [Energy Cost Value], 0.12) - site_pnl[ports] * (264 + 400))
+		formatString: $#,0
+		displayFolder: Financial
+		lineageTag: aedb6384-3f9a-53ee-870d-020a04589894
+
+	/// Palo Alto 2019 margin after energy, network ($264/port) and maintenance ($400/port).
+	measure 'PA Operating Margin at Energy Cost' = CALCULATE([Site Margin at Energy Cost], REMOVEFILTERS(site_pnl), site_pnl[city_code] = "PA")
+		formatString: $#,0
+		displayFolder: Financial
+		lineageTag: 7efbc320-01fd-5be7-b5b5-db27105120af
+
+	/// Boulder overstay fee, median of 10,000 Monte Carlo draws (includes extra sessions and billing uncertainty).
+	measure 'S1 Monte Carlo P50' = CALCULATE(SUM(scenario_results[p50]), REMOVEFILTERS(scenario_results), scenario_results[scenario_id] = "S1")
+		formatString: $#,0
+		displayFolder: Financial
+		lineageTag: 124cd716-98c8-5499-91fd-2853dc747e0c
+
+	/// What-if: overstay fee per hour.
+	measure 'Idle Fee Value' = SELECTEDVALUE('Idle Fee'[Idle Fee USD per h], 2)
+		formatString: $0.00
+		displayFolder: Scenario
+		lineageTag: f9f21497-af7e-5a10-90de-82eb91b716f1
+
+	/// What-if: change in idle time per session (Palo Alto DiD central estimate -33%).
+	measure 'Idle Response Value' = SELECTEDVALUE('Idle Response'[Idle Time Change], -0.33)
+		formatString: 0%
+		displayFolder: Scenario
+		lineageTag: f3d90638-9f47-5348-a03f-6f4c266602af
+
+	/// Boulder last 12 months: billable overstay hours after the behaviour response x fee x 95% billed.
+	measure 'Boulder Idle Fee Revenue' = VAR fee = [Idle Fee Value] VAR r = [Idle Response Value] RETURN CALCULATE(SUMX(fact_session, MAX(fact_session[idle_hours] * (1 + r) - 1 / 3, 0)) * fee * 0.95, REMOVEFILTERS(fact_session), dim_date[Date] >= DATE(2022, 12, 1), dim_date[Date] < DATE(2023, 12, 1), dim_city[city_code] = "BO")
+		formatString: $#,0
+		displayFolder: Scenario
+		lineageTag: e47494d0-c46e-57b4-bdbe-74af29bc821f
+
+	/// Port-hours released for other drivers.
+	measure 'Boulder Idle Hours Freed' = CALCULATE([Idle Hours], REMOVEFILTERS(fact_session), dim_date[Date] >= DATE(2022, 12, 1), dim_date[Date] < DATE(2023, 12, 1), dim_city[city_code] = "BO") * -[Idle Response Value]
+		formatString: #,0
+		displayFolder: Scenario
+		lineageTag: 7dfade72-7b65-59ad-8d08-2896e8fc58d2
+
+	/// Rows in the raw city exports.
+	measure 'Raw Rows' = CALCULATE(SUM(dq_reconciliation[excel_value]), dq_reconciliation[check] = "raw rows read = last source row")
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: 73f53d97-8ee3-55ed-9e68-6c3d6ac5f25d
+
+	/// Sessions that passed every rule (includes 233 fleet-depot sessions).
+	measure 'Clean Rows' = CALCULATE(SUM(dq_reconciliation[excel_value]), dq_reconciliation[check] = "clean sessions")
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: 19672eea-1318-5c2d-acbf-f765ff3e4e02
+
+	/// Rows dropped by a rule.
+	measure 'Rows Removed' = CALCULATE(SUM(dq_rules[rows_affected]), REMOVEFILTERS(dq_rules), VALUES(dim_city[city_code]), dq_rules[outcome] = "removed")
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: cce9c1b7-b5a7-58f6-8ea5-7274249a4170
+
+	/// Rows a rule touched (removed, fixed or flagged).
+	measure 'Rows Affected' = SUM(dq_rules[rows_affected])
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: eeb61c2f-8261-58ca-95f4-f9c0d03651f4
+
+	/// Average of the dimension scores on the raw extract.
+	measure 'DQ Score Before' = AVERAGE(dq_scorecard[score_before])
+		formatString: 0.0%
+		displayFolder: Data Quality
+		lineageTag: fe08c4ce-2ff5-5044-a2f4-20fd95a17ff9
+
+	/// Average of the dimension scores after cleaning.
+	measure 'DQ Score After' = AVERAGE(dq_scorecard[score_after])
+		formatString: 0.0%
+		displayFolder: Data Quality
+		lineageTag: 6943caf5-983e-573c-8c46-b9f2e7ef7e56
+
+	/// Boulder overall DQ score on the raw extract.
+	measure 'BO Score Before' = CALCULATE(MAX(dq_scorecard[score_before]), REMOVEFILTERS(dq_scorecard), dq_scorecard[dimension] = "Overall DQ score", dq_scorecard[city_code] = "BO")
+		formatString: 0.0%
+		displayFolder: Data Quality
+		lineageTag: 2b79c330-df7d-5029-aa03-5c8fca8a9217
+
+	/// Boulder overall DQ score after cleaning.
+	measure 'BO Score After' = CALCULATE(MAX(dq_scorecard[score_after]), REMOVEFILTERS(dq_scorecard), dq_scorecard[dimension] = "Overall DQ score", dq_scorecard[city_code] = "BO")
+		formatString: 0.0%
+		displayFolder: Data Quality
+		lineageTag: 85d16dc0-2547-5af5-93d9-5a4d7d2dedf0
+
+	/// Excel vs Python reconciliation lines that pass.
+	measure 'Checks Passed' = CALCULATE(COUNTROWS(dq_reconciliation), dq_reconciliation[result] = "PASS")
+		formatString: 0
+		displayFolder: Data Quality
+		lineageTag: fb75c43b-b665-5cb8-a533-e760fbb1cdac
+
+	column placeholder
+		dataType: int64
+		isHidden
+		lineageTag: 647fd0d8-44c9-5e92-9a96-371eed5ab50e
+		summarizeBy: none
+		sourceColumn: placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [placeholder = Int64.Type], {})
+				in
+				    Source
+

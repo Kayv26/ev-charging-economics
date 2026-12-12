@@ -1,0 +1,100 @@
+/// Exact occupancy replay per site and clock hour (python/evlib/occupancy.py).
+table fact_site_hour
+	lineageTag: 398aeccd-d1a5-51ba-bc5b-f0240668f8b5
+
+	column site_key
+		dataType: string
+		lineageTag: 6625e299-62a6-5b80-a674-be26d1064b57
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 9965441e-ca12-51f7-b5bf-f00b0a1fcddc
+		summarizeBy: none
+		sourceColumn: hour_ts
+
+		annotation SummarizationSetBy = Automatic
+
+	column available_ph
+		dataType: double
+		formatString: #,0.0
+		lineageTag: c47e0795-6b12-5899-9240-b9a5152900c9
+		summarizeBy: sum
+		sourceColumn: available_ph
+
+		annotation SummarizationSetBy = Automatic
+
+	column occupied_ph
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 4df26714-d8e0-579f-8ee5-ce9812db7f74
+		summarizeBy: sum
+		sourceColumn: occupied_ph
+
+		annotation SummarizationSetBy = Automatic
+
+	column charging_ph
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 8641f2a0-cb18-537f-af33-966f9921d126
+		summarizeBy: sum
+		sourceColumn: charging_ph
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_h
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 2497bb9a-0544-553f-b33a-68469e4db419
+		summarizeBy: sum
+		sourceColumn: full_h
+
+		annotation SummarizationSetBy = Automatic
+
+	column blocked_h
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b1913986-e90b-56b7-b8d3-282e6bbaba52
+		summarizeBy: sum
+		sourceColumn: blocked_h
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 80886f8c-fea6-51a0-8dcc-63866d45da5c
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour_of_day
+		dataType: int64
+		formatString: 0
+		lineageTag: 36d31107-8237-51e3-a8fa-9bb658b6d518
+		summarizeBy: none
+		sourceColumn: hour_of_day
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_site_hour = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Binary.Decompress(File.Contents(DataFolder & "\model\site_hour.csv.gz"), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Clean = Table.RenameColumns(Promoted, {{Table.ColumnNames(Promoted){0}, Text.Replace(Table.ColumnNames(Promoted){0}, "\uFEFF", "")}}),
+				    Kept = Table.SelectColumns(Clean, {"site_key", "hour_ts", "available_ph", "occupied_ph", "charging_ph", "full_h", "blocked_h"}),
+				    Typed0 = Table.TransformColumnTypes(Kept, {{"site_key", type text}, {"hour_ts", type datetime}, {"available_ph", type number}, {"occupied_ph", type number}, {"charging_ph", type number}, {"full_h", type number}, {"blocked_h", type number}}, "en-US"),
+				    Add_date = Table.AddColumn(Typed0, "date", each DateTime.From(DateTime.Date([hour_ts])), type datetime),
+				    Add_hour_of_day = Table.AddColumn(Add_date, "hour_of_day", each Time.Hour([hour_ts]), Int64.Type),
+				    Result = Add_hour_of_day
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

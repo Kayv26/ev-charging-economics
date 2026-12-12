@@ -1,0 +1,102 @@
+{
+  "occupancy": {
+    "BO": {
+      "occupancy": 0.07248784603473474,
+      "idle_share_of_occupied": 0.24299422440325724,
+      "blocked_share_of_full": 0.3276573954241925
+    },
+    "PA": {
+      "occupancy": 0.2433289118377377,
+      "idle_share_of_occupied": 0.22351068934364826,
+      "blocked_share_of_full": 0.5259977763694
+    }
+  },
+  "within_driver": {
+    "drivers": 907,
+    "idle_pre": 0.4522342095870783,
+    "idle_post": 0.24846746757383836,
+    "share_reduced": 0.6185226019845645
+  },
+  "kwh_per_session_trailing_12m": 8.717316388467374,
+  "scenarios": [
+    {
+      "scenario_id": "S1",
+      "scenario": "Boulder adds a $2/h overstay fee",
+      "city_code": "BO",
+      "p10": 9870.1179653841,
+      "p50": 12835.987942535095,
+      "p90": 15935.562327952239
+    },
+    {
+      "scenario_id": "S2",
+      "scenario": "Fix silent outages within 48 h",
+      "city_code": "PA",
+      "p10": 7.9261701759584255,
+      "p50": 117.4181162826002,
+      "p90": 225.90521690480693
+    },
+    {
+      "scenario_id": "S2",
+      "scenario": "Fix silent outages within 48 h",
+      "city_code": "BO",
+      "p10": 1648.0040095341733,
+      "p50": 1754.6552735453354,
+      "p90": 1843.3495677391188
+    },
+    {
+      "scenario_id": "S3",
+      "scenario": "add 2 ports at PA-S09",
+      "city_code": "PA",
+      "p10": -3768.1648418227323,
+      "p50": -3063.9530040342097,
+      "p90": -2517.596217869332
+    },
+    {
+      "scenario_id": "S3",
+      "scenario": "add 2 ports at PA-S04",
+      "city_code": "PA",
+      "p10": -3871.532078474156,
+      "p50": -3165.023187247866,
+      "p90": -2654.6460217594486
+    },
+    {
+      "scenario_id": "S3",
+      "scenario": "add 2 ports at PA-S08",
+      "city_code": "PA",
+      "p10": -3873.727446092464,
+      "p50": -3189.8061964457484,
+      "p90": -2662.0940190443184
+    },
+    {
+      "scenario_id": "S3",
+      "scenario": "remove 1 port at BO-S07",
+      "city_code": "BO",
+      "p10": 606.2900936799762,
+      "p50": 678.6966527363479,
+      "p90": 759.0359147288956
+    },
+    {
+      "scenario_id": "S3",
+      "scenario": "remove 1 port at BO-S11",
+      "city_code": "BO",
+      "p10": 608.2140746196097,
+      "p50": 680.3778946844607,
+      "p90": 760.869036722215
+    },
+    {
+      "scenario_id": "S3",
+      "scenario": "remove 1 port at BO-S20",
+      "city_code": "BO",
+      "p10": 606.6117277079832,
+      "p50": 677.7454508529551,
+      "p90": 759.2492577840113
+    }
+  ],
+  "pnl_pa_total": {
+    "revenue": 110181.17,
+    "energy_cost": 87504.1092,
+    "network_fees": 15840.0,
+    "maintenance": 24000.0,
+    "operating_margin": -17162.9392
+  }
+}
