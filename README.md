@@ -7,6 +7,8 @@ part of a price change fixes that, and prices each option with a Monte Carlo sce
 
 Excel (Power Query) · MySQL 8 · Python (pandas, statsmodels, scikit-learn) · Power BI (PBIP, DAX)
 
+**[Open the live dashboard](https://app.powerbi.com/view?r=eyJrIjoiOWFjZjQ1NzctMzY4ZS00NGE3LThiN2ItM2I5NDAxNGU4ZDExIiwidCI6IjM4ZjYyOTI2LTc1NTktNGFlZi04NGFlLWNiNWUxNzI0MDZmYiJ9)** (Power BI, no sign-in needed; all 6 pages)
+
 ![Executive page](reports/screenshots/powerbi_1_executive.jpg)
 
 Other pages: [root cause](reports/screenshots/powerbi_2_root_cause.jpg) · [operations](reports/screenshots/powerbi_3_operations.jpg) · [forecast](reports/screenshots/powerbi_4_forecast.jpg) · [action plan](reports/screenshots/powerbi_5_action_plan.jpg) · [data quality](reports/screenshots/powerbi_6_data_quality.jpg)
