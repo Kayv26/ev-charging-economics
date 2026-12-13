@@ -21,7 +21,7 @@
                   {
                     "value": "Palo Alto  \u00b7  fees from 1 Aug 2017  \u00b7  $0.23/kWh + $2/h",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#B9A8CC"
                     }

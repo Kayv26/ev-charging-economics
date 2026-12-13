@@ -21,7 +21,7 @@
                   {
                     "value": "HOW TO READ",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#FFA51F",
                       "fontWeight": "bold"
@@ -34,7 +34,7 @@
                   {
                     "value": "Every defect was found in the real files.",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#E9DFF2"
                     }
@@ -46,7 +46,7 @@
                   {
                     "value": "Palo Alto scores 99.4% before and after: its only gap is guest sessions with no driver id, which are kept.",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#E9DFF2"
                     }
@@ -58,7 +58,7 @@
                   {
                     "value": "Clean sessions include 233 fleet-depot sessions.",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#E9DFF2"
                     }

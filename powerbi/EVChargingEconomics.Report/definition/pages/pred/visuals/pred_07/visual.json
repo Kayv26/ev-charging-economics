@@ -21,7 +21,7 @@
                   {
                     "value": "ACTUAL, DEC 22 - NOV 23",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#B9A8CC",
                       "fontWeight": "bold"

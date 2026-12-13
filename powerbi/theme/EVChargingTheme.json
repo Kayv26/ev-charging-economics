@@ -28,12 +28,12 @@
       "dropShadow": [{"show": true, "color": {"solid": {"color": "#000000"}}, "position": "Outer", "preset": "Custom", "shadowSpread": 0, "shadowBlur": 18, "angle": 90, "shadowDistance": 4, "transparency": 55}],
       "padding": [{"top": 10, "bottom": 10, "left": 12, "right": 12}],
       "visualHeader": [{"show": true, "background": {"solid": {"color": "#1E1030"}}, "foreground": {"solid": {"color": "#B9A8CC"}}, "border": {"solid": {"color": "#1E1030"}}}],
-      "visualTooltip": [{"titleFontColor": {"solid": {"color": "#B9A8CC"}}, "valueFontColor": {"solid": {"color": "#FFFFFF"}}, "background": {"solid": {"color": "#2B1742"}}, "fontFamily": "Montserrat"}],
+      "visualTooltip": [{"titleFontColor": {"solid": {"color": "#B9A8CC"}}, "valueFontColor": {"solid": {"color": "#FFFFFF"}}, "background": {"solid": {"color": "#2B1742"}}, "fontFamily": "Montserrat, 'Segoe UI', sans-serif"}],
       "title": [{"show": true, "fontFamily": "'Montserrat SemiBold', Montserrat, 'Segoe UI', sans-serif", "fontSize": 11, "fontColor": {"solid": {"color": "#E9DFF2"}}, "alignment": "left"}],
-      "valueAxis": [{"labelColor": {"solid": {"color": "#8E7AA6"}}, "fontFamily": "Montserrat", "fontSize": 8, "showAxisTitle": false, "gridlineShow": true, "gridlineColor": {"solid": {"color": "#2E1F42"}}, "gridlineThickness": 1, "gridlineStyle": "dotted"}],
-      "categoryAxis": [{"labelColor": {"solid": {"color": "#8E7AA6"}}, "fontFamily": "Montserrat", "fontSize": 8, "showAxisTitle": false, "gridlineShow": false}],
-      "legend": [{"show": true, "position": "TopLeft", "showTitle": false, "labelColor": {"solid": {"color": "#B9A8CC"}}, "fontFamily": "Montserrat", "fontSize": 9}],
-      "labels": [{"color": {"solid": {"color": "#E9DFF2"}}, "fontFamily": "Montserrat", "fontSize": 8}]
+      "valueAxis": [{"labelColor": {"solid": {"color": "#8E7AA6"}}, "fontFamily": "Montserrat, 'Segoe UI', sans-serif", "fontSize": 8, "showAxisTitle": false, "gridlineShow": true, "gridlineColor": {"solid": {"color": "#2E1F42"}}, "gridlineThickness": 1, "gridlineStyle": "dotted"}],
+      "categoryAxis": [{"labelColor": {"solid": {"color": "#8E7AA6"}}, "fontFamily": "Montserrat, 'Segoe UI', sans-serif", "fontSize": 8, "showAxisTitle": false, "gridlineShow": false}],
+      "legend": [{"show": true, "position": "TopLeft", "showTitle": false, "labelColor": {"solid": {"color": "#B9A8CC"}}, "fontFamily": "Montserrat, 'Segoe UI', sans-serif", "fontSize": 9}],
+      "labels": [{"color": {"solid": {"color": "#E9DFF2"}}, "fontFamily": "Montserrat, 'Segoe UI', sans-serif", "fontSize": 8}]
     }},
     "page": {"*": {
       "background": [{"color": {"solid": {"color": "#120A1C"}}, "transparency": 0}],
@@ -50,13 +50,13 @@
     "tableEx": {"*": {
       "grid": [{"gridHorizontal": true, "gridHorizontalColor": {"solid": {"color": "#2E1F42"}}, "gridVertical": false, "outlineColor": {"solid": {"color": "#3B2352"}}, "rowPadding": 4, "textSize": 9}],
       "columnHeaders": [{"fontColor": {"solid": {"color": "#FFFFFF"}}, "backColor": {"solid": {"color": "#2B1742"}}, "fontFamily": "'Montserrat SemiBold', Montserrat, 'Segoe UI', sans-serif", "fontSize": 9, "outline": "BottomOnly", "outlineColor": {"solid": {"color": "#FF3D8B"}}}],
-      "values": [{"fontColorPrimary": {"solid": {"color": "#E9DFF2"}}, "backColorPrimary": {"solid": {"color": "#1E1030"}}, "fontColorSecondary": {"solid": {"color": "#E9DFF2"}}, "backColorSecondary": {"solid": {"color": "#24143A"}}, "fontFamily": "Montserrat", "fontSize": 9}],
+      "values": [{"fontColorPrimary": {"solid": {"color": "#E9DFF2"}}, "backColorPrimary": {"solid": {"color": "#1E1030"}}, "fontColorSecondary": {"solid": {"color": "#E9DFF2"}}, "backColorSecondary": {"solid": {"color": "#24143A"}}, "fontFamily": "Montserrat, 'Segoe UI', sans-serif", "fontSize": 9}],
       "total": [{"fontColor": {"solid": {"color": "#FFFFFF"}}, "backColor": {"solid": {"color": "#2B1742"}}, "fontFamily": "'Montserrat SemiBold', Montserrat, 'Segoe UI', sans-serif"}]
     }},
     "slicer": {"*": {
       "data": [{"mode": "Dropdown"}],
       "header": [{"show": false}],
-      "items": [{"fontColor": {"solid": {"color": "#F4ECFA"}}, "background": {"solid": {"color": "#24143A"}}, "fontFamily": "Montserrat", "textSize": 10, "outline": "None"}],
+      "items": [{"fontColor": {"solid": {"color": "#F4ECFA"}}, "background": {"solid": {"color": "#24143A"}}, "fontFamily": "Montserrat, 'Segoe UI', sans-serif", "textSize": 10, "outline": "None"}],
       "selection": [{"singleSelect": true}]
     }},
     "pageNavigator": {"*": {

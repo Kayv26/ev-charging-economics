@@ -21,7 +21,7 @@
                   {
                     "value": "HOW TO READ",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#FFA51F",
                       "fontWeight": "bold"
@@ -34,7 +34,7 @@
                   {
                     "value": "ETS beats a naive forecast by 24% at 4 weeks.",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#E9DFF2"
                     }
@@ -46,7 +46,7 @@
                   {
                     "value": "The 2024 plan uses the Poisson model (best at 91 days); it ran +7% high in backtests.",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#E9DFF2"
                     }
@@ -58,7 +58,7 @@
                   {
                     "value": "Partial weeks are hidden.",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#E9DFF2"
                     }

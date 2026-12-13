@@ -21,7 +21,7 @@
                   {
                     "value": "FILTERS",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#8E7AA6",
                       "fontWeight": "bold"

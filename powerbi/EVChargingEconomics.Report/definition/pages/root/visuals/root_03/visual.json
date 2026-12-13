@@ -21,7 +21,7 @@
                   {
                     "value": "HOW TO READ",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#FFA51F",
                       "fontWeight": "bold"
@@ -34,7 +34,7 @@
                   {
                     "value": "Raw change = 12 months after vs before; it includes the existing downward trend.",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#E9DFF2"
                     }
@@ -46,7 +46,7 @@
                   {
                     "value": "ITS controls for trend and season. DiD compares overstay-fee sites with a site that only charged for energy.",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#E9DFF2"
                     }
@@ -58,7 +58,7 @@
                   {
                     "value": "Billing was uneven across sites.",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#E9DFF2"
                     }

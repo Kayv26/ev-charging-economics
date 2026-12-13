@@ -138,7 +138,7 @@
                 "color": "#2B1742"
               }
             },
-            "fontFamily": "Montserrat"
+            "fontFamily": "Montserrat, 'Segoe UI', sans-serif"
           }
         ],
         "title": [
@@ -161,7 +161,7 @@
                 "color": "#8E7AA6"
               }
             },
-            "fontFamily": "Montserrat",
+            "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
             "fontSize": 8,
             "showAxisTitle": false,
             "gridlineShow": true,
@@ -181,7 +181,7 @@
                 "color": "#8E7AA6"
               }
             },
-            "fontFamily": "Montserrat",
+            "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
             "fontSize": 8,
             "showAxisTitle": false,
             "gridlineShow": false
@@ -197,7 +197,7 @@
                 "color": "#B9A8CC"
               }
             },
-            "fontFamily": "Montserrat",
+            "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
             "fontSize": 9
           }
         ],
@@ -208,7 +208,7 @@
                 "color": "#E9DFF2"
               }
             },
-            "fontFamily": "Montserrat",
+            "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
             "fontSize": 8
           }
         ]
@@ -361,7 +361,7 @@
                 "color": "#24143A"
               }
             },
-            "fontFamily": "Montserrat",
+            "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
             "fontSize": 9
           }
         ],
@@ -406,7 +406,7 @@
                 "color": "#24143A"
               }
             },
-            "fontFamily": "Montserrat",
+            "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
             "textSize": 10,
             "outline": "None"
           }

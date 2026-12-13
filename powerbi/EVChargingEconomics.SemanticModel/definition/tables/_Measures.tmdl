@@ -200,6 +200,11 @@ table _Measures
 		displayFolder: Pricing
 		lineageTag: c89f445f-baa2-5ebd-b23b-586a50491196
 
+	/// Fees billed, as text for the tile. Boulder publishes no fee data, so a Boulder-only selection shows n/a instead of (Blank).
+	measure 'Fees Billed Label' = VAR r = [Revenue USD] RETURN IF(ISBLANK(r), "n/a", IF(r >= 1000, FORMAT(r / 1000, "$#,0") & "K", FORMAT(r, "$#,0")))
+		displayFolder: Pricing
+		lineageTag: 4e721562-f534-53ba-af96-57b5ea0484ee
+
 	/// Extra change in idle h per session at overstay-fee sites vs the energy-fee-only site.
 	measure 'DiD Idle h' = CALCULATE(MAX(experiment_did[did]), experiment_did[metric] = "idle_hours")
 		formatString: +0.00" h";-0.00" h";0.00" h"

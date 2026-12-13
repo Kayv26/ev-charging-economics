@@ -80,7 +80,7 @@ orange scale by value.
 | `dq_scorecard[city_code]` | `dim_city[city_code]` |
 | `dq_reconciliation[city_code]` | `dim_city[city_code]` |
 
-## Measures (71, table `_Measures`, grouped by display folder)
+## Measures (72, table `_Measures`, grouped by display folder)
 
 
 ### Core
@@ -135,6 +135,7 @@ orange scale by value.
 | **Idle Change After Fee** | `DIVIDE([Idle h After Fee] - [Idle h Before Fee], [Idle h Before Fee])` | `0.0%` | Simple before/after change (the notebook's ITS and DiD control for trend and season). |
 | **ITS Idle Effect** | `CALCULATE(MAX(experiment[effect_pct]), experiment[test] = "fee_introduction_2017-08-01", experiment[metric] = "idle_h")` | `+0.0%;-0.0%;0.0%` | Fee effect on idle h per session, interrupted time series (trend, season, HAC errors). |
 | **ITS Sessions Effect** | `CALCULATE(MAX(experiment[effect_pct]), experiment[test] = "fee_introduction_2017-08-01", experiment[metric] = "sessions_per_station")` | `+0.0%;-0.0%;0.0%` | Fee effect on sessions per station, interrupted time series. |
+| **Fees Billed Label** | `VAR r = [Revenue USD] RETURN IF(ISBLANK(r), "n/a", IF(r >= 1000, FORMAT(r / 1000, "$#,0") & "K", FORMAT(r, "$#,0")))` | `None` | Fees billed, as text for the tile. Boulder publishes no fee data, so a Boulder-only selection shows n/a instead of (Blank). |
 | **DiD Idle h** | `CALCULATE(MAX(experiment_did[did]), experiment_did[metric] = "idle_hours")` | `+0.00" h";-0.00" h";0.00" h"` | Extra change in idle h per session at overstay-fee sites vs the energy-fee-only site. |
 | **Billed Share** | `DIVIDE(SUMX(overstay_billing, overstay_billing[long_overstay_sessions] * overstay_billing[share_billed]), SUM(overstay_billing[long_overstay_sessions]))` | `0%` | Share of sessions idling over 1 h that were billed an overstay fee (paid era). |
 | **Segment Driver Share** | `SUM(segment_profile[drivers_share])` | `0.0%` | Share of drivers in the segment. |

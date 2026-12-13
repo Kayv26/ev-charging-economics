@@ -21,7 +21,7 @@
                   {
                     "value": "KEY FINDINGS (FULL PERIOD)",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "8pt",
                       "color": "#FFA51F",
                       "fontWeight": "bold"
@@ -34,7 +34,7 @@
                   {
                     "value": "\u2022  When a Palo Alto site was full, an already-charged car held a port 53% of the time (Boulder 33%).",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "9pt",
                       "color": "#E9DFF2"
                     }
@@ -46,7 +46,7 @@
                   {
                     "value": "\u2022  The overstay fee cut idle time by 0.23 h per session; the energy price mostly cut sessions (-43%).",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "9pt",
                       "color": "#E9DFF2"
                     }
@@ -58,7 +58,7 @@
                   {
                     "value": "\u2022  1% of drivers cause 50% of idle hours.",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "9pt",
                       "color": "#E9DFF2"
                     }
@@ -70,7 +70,7 @@
                   {
                     "value": "\u2022  Boulder demand is growing about 45% a year.",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "9pt",
                       "color": "#E9DFF2"
                     }

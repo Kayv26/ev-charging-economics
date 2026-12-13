@@ -21,7 +21,7 @@
                   {
                     "value": "PA reference year 2019  \u00b7  BO Dec 2022 - Nov 2023",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#B9A8CC"
                     }

@@ -21,7 +21,7 @@
                   {
                     "value": " ",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "1pt",
                       "color": "#170C25"
                     }

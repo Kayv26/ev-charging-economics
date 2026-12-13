@@ -21,7 +21,7 @@
                   {
                     "value": "Both cities  \u00b7  hour-by-hour occupancy replay",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#B9A8CC"
                     }

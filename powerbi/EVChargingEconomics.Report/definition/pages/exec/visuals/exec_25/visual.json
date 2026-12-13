@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Revenue USD"
+                  "Property": "Fees Billed Label"
                 }
               },
-              "queryRef": "_Measures.Revenue USD",
-              "nativeQueryRef": "Revenue USD"
+              "queryRef": "_Measures.Fees Billed Label",
+              "nativeQueryRef": "Fees Billed Label"
             }
           ]
         }

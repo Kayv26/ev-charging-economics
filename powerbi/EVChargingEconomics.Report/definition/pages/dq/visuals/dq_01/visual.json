@@ -21,7 +21,7 @@
                   {
                     "value": "\u26a1 IDLE-PORT",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "15pt",
                       "color": "#FFFFFF",
                       "fontWeight": "bold"
@@ -34,7 +34,7 @@
                   {
                     "value": "EV charging network economics",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#B9A8CC"
                     }

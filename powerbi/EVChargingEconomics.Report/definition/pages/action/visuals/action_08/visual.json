@@ -21,7 +21,7 @@
                   {
                     "value": "STRATEGIC ACTION PLAN",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "17pt",
                       "color": "#FFFFFF",
                       "fontWeight": "bold"
@@ -34,7 +34,7 @@
                   {
                     "value": "What is each lever worth? Change the what-if inputs on the left to test the assumptions.",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "9pt",
                       "color": "#B9A8CC"
                     }

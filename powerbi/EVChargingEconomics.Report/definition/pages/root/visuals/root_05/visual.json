@@ -21,7 +21,7 @@
                   {
                     "value": "ROOT CAUSE: PRICING AND BEHAVIOUR",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "17pt",
                       "color": "#FFFFFF",
                       "fontWeight": "bold"
@@ -34,7 +34,7 @@
                   {
                     "value": "Did Palo Alto's 1 Aug 2017 fees change behaviour, and who causes idle time?",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "9pt",
                       "color": "#B9A8CC"
                     }

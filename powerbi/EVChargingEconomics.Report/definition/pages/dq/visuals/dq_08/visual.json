@@ -21,7 +21,7 @@
                   {
                     "value": "Excel Power Query  \u00b7  reconciled with Python",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#B9A8CC"
                     }

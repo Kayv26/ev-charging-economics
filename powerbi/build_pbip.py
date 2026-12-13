@@ -278,6 +278,9 @@ MEASURES = [  # (folder, name, DAX, format, description)
      "+0.0%;-0.0%;0.0%", "Fee effect on idle h per session, interrupted time series (trend, season, HAC errors)."),
     ("Pricing", "ITS Sessions Effect", 'CALCULATE(MAX(experiment[effect_pct]), experiment[test] = "fee_introduction_2017-08-01", experiment[metric] = "sessions_per_station")',
      "+0.0%;-0.0%;0.0%", "Fee effect on sessions per station, interrupted time series."),
+    ("Pricing", "Fees Billed Label",
+     'VAR r = [Revenue USD] RETURN IF(ISBLANK(r), "n/a", IF(r >= 1000, FORMAT(r / 1000, "$#,0") & "K", FORMAT(r, "$#,0")))',
+     None, "Fees billed, as text for the tile. Boulder publishes no fee data, so a Boulder-only selection shows n/a instead of (Blank)."),
     ("Pricing", "DiD Idle h", 'CALCULATE(MAX(experiment_did[did]), experiment_did[metric] = "idle_hours")', '+0.00" h";-0.00" h";0.00" h"',
      "Extra change in idle h per session at overstay-fee sites vs the energy-fee-only site."),
     ("Pricing", "Billed Share", "DIVIDE(SUMX(overstay_billing, overstay_billing[long_overstay_sessions] * overstay_billing[share_billed]), SUM(overstay_billing[long_overstay_sessions]))",
@@ -417,7 +420,8 @@ def build_model():
         write(tdir / f"{tname}.tmdl", out)
     ms = f"/// All measures, grouped in display folders\ntable _Measures\n\tlineageTag: {gid('table', '_Measures')}\n\n"
     for folder, name, dax, fmt, desc in MEASURES:
-        ms += (f"\t/// {desc}\n\tmeasure {q(name)} = {dax}\n\t\tformatString: {fmt}\n"
+        fmt_line = f"\t\tformatString: {fmt}\n" if fmt else ""
+        ms += (f"\t/// {desc}\n\tmeasure {q(name)} = {dax}\n" + fmt_line +
                f"\t\tdisplayFolder: {folder}\n\t\tlineageTag: {gid('measure', name)}\n\n")
     ms += col_tmdl("placeholder", I, None, "none", hidden=True, tbl="_Measures") + "\n"
     ms += partition("_Measures", "m", 'let\n    Source = #table(type table [placeholder = Int64.Type], {})\nin\n    Source')
@@ -463,7 +467,7 @@ LABELS = {  # readable column headers in tables (projection displayName)
     "Lost Sessions": "Sessions lost", "Idle Share": "Idle share", "Occupancy": "Occupancy", "Sessions": "Sessions",
     "MAE vs Naive 28d": "Error vs naive",
 }
-FONT = "Montserrat"
+FONT = "Montserrat, 'Segoe UI', sans-serif"  # falls back to a clean sans where Montserrat is not installed
 INK, INK2, INK3 = "#FFFFFF", "#B9A8CC", "#8E7AA6"
 ACCENT, ACCENT2, VIOLET, TEAL, MUTED = "#FF3D8B", "#FFA51F", "#A78BFA", "#2DD4BF", "#6E5A8A"
 CARD_BG, SIDE_BG, LINE = "#1E1030", "#170C25", "#3B2352"
@@ -655,7 +659,7 @@ PAGES = [
                              ("Port occupancy", "Occupancy", "Occupancy Trend", None, VIOLET),
                              ("Idle share", "Idle Share", "Idle Share", None, ACCENT),
                              ("Blocked by idle cars", "Blocked Share of Full", "Blocked Trend", None, ACCENT2),
-                             ("Fees billed, PA", "Revenue USD", "Revenue USD", None, TEAL)])
+                             ("Fees billed (Palo Alto)", "Fees Billed Label", "Revenue USD", None, TEAL)])
      + V("areaChart", X0, 216, L_W, 252, "Sessions per month by city",
          {"Category": ["C:dim_date.Month Start"], "Y": ["M:Sessions"], "Series": ["C:dim_city.city_name"]})
      + V("clusteredBarChart", R_X, 216, R_W, 496, "Idle share of plug-in time, by site",

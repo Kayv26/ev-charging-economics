@@ -21,7 +21,7 @@
                   {
                     "value": "OPERATIONAL PERFORMANCE",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "17pt",
                       "color": "#FFFFFF",
                       "fontWeight": "bold"
@@ -34,7 +34,7 @@
                   {
                     "value": "When are ports full, which sites saturate, and where are chargers silently broken?",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "9pt",
                       "color": "#B9A8CC"
                     }

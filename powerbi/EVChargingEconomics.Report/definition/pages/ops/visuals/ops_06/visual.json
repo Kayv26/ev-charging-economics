@@ -21,7 +21,7 @@
                   {
                     "value": "HOW TO READ",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#FFA51F",
                       "fontWeight": "bold"
@@ -34,7 +34,7 @@
                   {
                     "value": "Silent outage = zero-use days very unlikely (p < 1%) for that station.",
                     "textStyle": {
-                      "fontFamily": "Montserrat",
+                      "fontFamily": "Montserrat, 'Segoe UI', sans-serif",
                       "fontSize": "7.5pt",
                       "color": "#E9DFF2"
                     }
